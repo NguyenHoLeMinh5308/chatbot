@@ -1,0 +1,11 @@
+CÁCH CHẠY WEBSITE CÓ CHATBOT
+
+1. Đảm bảo file .env có GEMINI_API_KEY hợp lệ. Không chia sẻ file này công khai.
+2. Mở PowerShell và chạy:
+   cd "C:\Users\Lenovo\OneDrive - VNU-HCMUS\Documents\chatbot-wed"
+   npm start
+3. Mở trình duyệt tại http://localhost:3000
+4. Bấm nút trợ lý ở góc phải dưới để trò chuyện.
+
+Server đọc nội dung tài liệu ở knowledge\kttc.txt và dùng nội dung đó làm ngữ cảnh cho từng câu trả lời. Đây là nạp tài liệu vào ngữ cảnh chatbot, không phải huấn luyện lại trọng số mô hình.
+Để cập nhật kiến thức, sửa knowledge\kttc.txt rồi khởi động lại server.

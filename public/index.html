@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quyền lực Kinh tế & Nhà nước: Phân tích Vụ án Lee Jae-yong</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0D1117',
+            steel: '#1E242B',
+            parchment: '#F4EFE6',
+            brass: '#D4AF37',
+            crimson: '#B8292F',
+            emeraldDeep: '#1F6F5B',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0D1117;
+      color: #E2E8F0;
+      background-image: radial-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+
+    /* Hiệu ứng lật thẻ 3D */
+    .perspective-1000 { perspective: 1000px; }
+    .preserve-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    /* Hiệu ứng trải thảm Timeline */
+    .carpet-item {
+      opacity: 0;
+      transform: translateY(-20px) scaleY(0.85);
+      transform-origin: top center;
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .carpet-item.revealed {
+      opacity: 1;
+      transform: translateY(0) scaleY(1);
+    }
+
+    /* Hiệu ứng dải Pop-up trượt ngang */
+    @keyframes ribbonSlide {
+      from { opacity: 0; transform: translateX(-32px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .ribbon-animate {
+      animation: ribbonSlide 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Hiệu ứng ngăn tủ hồ sơ */
+    .drawer-box {
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.45s ease;
+    }
+    .drawer-open {
+      transform: translateY(-4px) scale(1.015);
+      box-shadow: 0 0 35px rgba(212, 175, 55, 0.25);
+    }
+
+    /* Hiệu ứng đóng dấu mộc */
+    @keyframes stampDrop {
+      0% { transform: scale(2.4) rotate(-18deg); opacity: 0; }
+      70% { transform: scale(0.95) rotate(-8deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-10deg); opacity: 1; }
+    }
+    .stamp-effect {
+      animation: stampDrop 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Bánh răng xoay */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-gear { animation: spinSlow 14s linear infinite; }
+    .spin-gear-reverse { animation: spinSlow 14s linear infinite reverse; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-brass selection:text-obsidian">
+
+  <!-- THANH ĐIỀU HƯỚNG CỐ ĐỊNH -->
+  <header class="sticky top-0 z-50 bg-obsidian/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-brass animate-pulse"></span>
+        <span class="font-mono text-xs sm:text-sm font-bold tracking-wider text-brass">KR-2022 // SAMSUNG</span>
+      </a>
+
+      <!-- Menu điều hướng 6 mục -->
+      <nav class="hidden lg:flex items-center gap-1 text-xs font-mono">
+        <a href="#sec-1" class="px-3 py-2 rounded-lg text-slate-300 hover:text-brass hover:bg-steel transition">01. Nhân vật</a>
+        <a href="#sec-2" class="px-3 py-2 rounded-lg text-slate-300 hover:text-brass hover:bg-steel transition">02. Timeline</a>
+        <a href="#sec-3" class="px-3 py-2 rounded-lg text-slate-300 hover:text-brass hover:bg-steel transition">03. Mức độ vụ án</a>
+        <a href="#sec-4" class="px-3 py-2 rounded-lg text-slate-300 hover:text-brass hover:bg-steel transition">04. Bài toán Ân xá</a>
+        <a href="#sec-5" class="px-3 py-2 rounded-lg text-slate-300 hover:text-brass hover:bg-steel transition">05. Góc nhìn KTCT</a>
+        <a href="#sec-6" class="px-3 py-2 rounded-lg text-slate-300 hover:text-brass hover:bg-steel transition">06. Kết luận</a>
+      </nav>
+
+      <!-- Cụm điều khiển Nhạc nền (BGM) & Hiệu ứng âm thanh (SFX) -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Bộ điều khiển Nhạc nền Lo-fi / Cinematic Downtempo -->
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-steel border border-slate-700 hover:border-brass/80 transition shadow-sm">
+          <button id="bgmToggleBtn" onclick="toggleBgm()" class="flex items-center gap-1.5 text-xs font-mono text-brass hover:text-amber-300 transition" title="Phát/Tạm dừng nhạc nền Lo-fi điều tra (80 BPM - A minor)">
+            <span id="bgmIcon">🎵</span>
+            <span id="bgmLabel" class="hidden sm:inline">Nhạc nền: TẮT</span>
+          </button>
+          <input id="bgmVolumeSlider" type="range" min="0" max="1" step="0.05" value="0.18" oninput="updateBgmVolume(this.value)" class="hidden md:block w-14 h-1 bg-slate-600 rounded-lg appearance-none cursor-pointer accent-brass" title="Âm lượng nhạc nền" />
+        </div>
+
+        <!-- Nút Bật / Tắt Âm thanh Vật lý (SFX) -->
+        <button id="soundToggleBtn" onclick="toggleSound()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-steel border border-slate-700 hover:border-brass text-xs font-mono text-slate-200 transition shadow-sm" title="Bật/tắt hiệu ứng âm thanh tương tác">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel" class="hidden sm:inline">SFX: BẬT</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu phụ cho Mobile/Tablet -->
+    <div class="lg:hidden flex overflow-x-auto gap-2 px-4 py-2 border-t border-slate-800/80 text-[11px] font-mono whitespace-nowrap">
+      <a href="#sec-1" class="px-2.5 py-1 rounded bg-steel text-slate-300">01. Nhân vật</a>
+      <a href="#sec-2" class="px-2.5 py-1 rounded bg-steel text-slate-300">02. Timeline</a>
+      <a href="#sec-3" class="px-2.5 py-1 rounded bg-steel text-slate-300">03. Mức độ</a>
+      <a href="#sec-4" class="px-2.5 py-1 rounded bg-steel text-slate-300">04. Ân xá</a>
+      <a href="#sec-5" class="px-2.5 py-1 rounded bg-steel text-slate-300">05. KTCT</a>
+      <a href="#sec-6" class="px-2.5 py-1 rounded bg-steel text-slate-300">06. Kết luận</a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       TRANG CHÍNH (HERO SECTION & EXECUTIVE BRIEF)
+       ===================================================================== -->
+  <section id="top" class="relative min-h-[88vh] flex items-center py-16 px-4 overflow-hidden border-b border-slate-800">
+    <!-- Luồng ánh sáng hồ sơ mật -->
+    <div class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[680px] h-[420px] bg-brass/10 blur-[120px] rounded-full"></div>
+
+    <div class="max-w-5xl mx-auto w-full relative z-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-steel/90 border border-brass/40 text-brass font-mono text-xs mb-6">
+        <span>📁 HỒ SƠ PHÂN TÍCH KINH TẾ CHÍNH TRỊ</span>
+        <span class="text-slate-500">|</span>
+        <span>MÃ SỐ: KR-2022-SAMSUNG</span>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+        Quyền lực Kinh tế &amp; Nhà nước: <span class="text-brass">Phân tích Vụ án và Quyết định Ân xá Lee Jae-yong</span> dưới góc độ Kinh tế Chính trị
+      </h1>
+
+      <!-- Khung Tóm tắt Mở đầu (Executive Brief Card) -->
+      <div class="bg-parchment text-slate-900 rounded-2xl p-6 sm:p-8 shadow-2xl border-l-8 border-brass mb-8">
+        <div class="flex items-center justify-between border-b border-slate-300 pb-3 mb-4">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-crimson">TÓM TẮT ĐIỀU HÀNH // EXECUTIVE BRIEF</span>
+          <span class="font-mono text-xs text-slate-500">BỐI CẢNH: HÀN QUỐC (2014 – 2022)</span>
+        </div>
+        <div class="space-y-3 text-sm sm:text-base leading-relaxed text-slate-800">
+          <p>
+            Trong nền kinh tế thị trường tư bản chủ nghĩa, cạnh tranh thúc đẩy đổi mới công nghệ nhưng đồng thời làm gia tăng <strong>tích tụ và tập trung tư bản</strong>, hình thành những tập đoàn khổng lồ (<em>chaebol</em>) giữ vai trò trọng yếu về sản xuất, xuất khẩu, việc làm và công nghệ quốc gia.
+          </p>
+          <p>
+            Trường hợp <strong>Lee Jae-yong</strong> – người thừa kế và lãnh đạo tập đoàn Samsung – được Tổng thống Hàn Quốc Yoon Suk-yeol ân xá đặc biệt vào tháng 8/2022 sau bản án hối lộ liên quan đến cựu Tổng thống Park Geun-hye là ví dụ tiêu biểu về sự đan xen giữa quyền lực kinh tế và quyền lực Nhà nước.
+          </p>
+          <p class="font-medium text-slate-900">
+            Hồ sơ này giải mã 3 trục vấn đề cốt lõi: <strong>(1)</strong> Nguyên nhân và mức độ nghiêm trọng của vụ án; <strong>(2)</strong> Bài toán đánh đổi khi Chính phủ Hàn Quốc quyết định ân xá; và <strong>(3)</strong> Phân tích dưới góc độ lý luận về cạnh tranh, độc quyền và chủ nghĩa tư bản độc quyền nhà nước.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="#sec-1" onclick="playPaperFlip()" class="px-6 py-3.5 rounded-xl bg-brass hover:bg-amber-400 text-obsidian font-bold text-sm tracking-wide transition shadow-lg shadow-brass/20">
+          Mở Hồ Sơ Điều Tra ↓
+        </a>
+        <button onclick="toggleBgm()" class="px-5 py-3.5 rounded-xl bg-steel hover:bg-slate-700 border border-slate-700 text-slate-200 font-mono text-xs transition">
+          🎧 Bật / Tắt Nhạc Nền Điều Tra
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MỤC 1: HỒ SƠ NHÂN VẬT (THẺ BÀI LẬT 3D)
+       ===================================================================== -->
+  <section id="sec-1" class="py-20 px-4 border-b border-slate-800">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-10">
+        <span class="font-mono text-xs text-brass tracking-widest uppercase">PHÂN KHU 01 // HỒ SƠ ĐỐI TƯỢNG</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">Nhân vật Trung tâm &amp; Các Bên Liên quan</h2>
+        <p class="text-slate-400 text-sm mt-2">Bấm trực tiếp vào từng tấm thẻ bài để lật xem hồ sơ chi tiết (kèm hiệu ứng âm thanh lật giấy).</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- THẺ NHÂN VẬT CHÍNH (LỚN NHẤT - 5 CỘT) -->
+        <div class="lg:col-span-5 perspective-1000 min-h-[430px] cursor-pointer" onclick="flipCard(this)">
+          <div class="card-inner relative w-full h-full transition-transform duration-700 preserve-3d">
+            <!-- Mặt trước -->
+            <div class="backface-hidden absolute inset-0 rounded-2xl bg-gradient-to-b from-steel to-obsidian border-2 border-brass p-6 flex flex-col justify-between shadow-2xl">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded bg-brass/20 text-brass font-mono text-xs font-bold">NHÂN VẬT TRUNG TÂM</span>
+                <span class="font-mono text-xs text-slate-400">BẤM ĐỂ LẬT ↻</span>
+              </div>
+
+              <div class="my-auto text-center py-6">
+                <div class="w-28 h-28 mx-auto rounded-full bg-brass/15 border-2 border-brass flex items-center justify-center text-4xl font-serif font-bold text-brass shadow-inner mb-4">
+                  LJY
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">Lee Jae-yong</h3>
+                <p class="font-mono text-xs text-brass mt-1">"Thái tử Samsung" • Chủ tịch Samsung Electronics</p>
+                <p class="text-xs text-slate-400 mt-4 max-w-xs mx-auto leading-relaxed">
+                  Người thừa kế thế hệ thứ ba của gia tộc sáng lập Samsung; trung tâm của vụ án hối lộ 2015–2021 và lệnh ân xá đặc biệt tháng 8/2022.
+                </p>
+              </div>
+
+              <div class="border-t border-slate-700/80 pt-3 flex justify-between font-mono text-[11px] text-slate-400">
+                <span>SINH NĂM: 1968 (SEOUL)</span>
+                <span class="text-brass">MÃ HỒ SƠ: #001-CHAEBOL</span>
+              </div>
+            </div>
+
+            <!-- Mặt sau -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-parchment text-slate-900 border-2 border-brass p-6 flex flex-col justify-between shadow-2xl overflow-y-auto">
+              <div>
+                <div class="flex items-center justify-between border-b border-slate-300 pb-2 mb-3">
+                  <span class="font-mono text-xs font-bold text-crimson">CHI TIẾT HỒ SƠ #001</span>
+                  <span class="font-mono text-[11px] text-slate-500">BẤM ĐỂ ÚP THẺ ↺</span>
+                </div>
+                <h4 class="font-serif text-xl font-bold text-slate-900 mb-2">Lee Jae-yong (이재용)</h4>
+                <ul class="space-y-2 text-xs sm:text-sm leading-relaxed text-slate-800">
+                  <li><strong>Xuất thân:</strong> Sinh ngày 23/6/1968 tại Seoul; con trai cố Chủ tịch Lee Kun-hee, cháu nội nhà sáng lập Lee Byung-chul. Làm việc tại Samsung từ năm 1991.</li>
+                  <li><strong>Chuyển giao quyền lực:</strong> Điều hành chủ chốt từ năm 2014 khi cha lâm bệnh; củng cố vị thế sau năm 2020 và chính thức làm Chủ tịch Samsung Electronics ngày 27/10/2022.</li>
+                  <li><strong>Bản án &amp; Ân xá:</strong> Bị kết án 2 năm 6 tháng tù vì đưa hối lộ nhằm tìm kiếm ủng hộ chính trị cho thương vụ sáp nhập củng cố quyền kiểm soát tập đoàn; tạm tha tháng 8/2021 và được ân xá đặc biệt tháng 8/2022.</li>
+                </ul>
+              </div>
+              <div class="mt-3 pt-2 border-t border-slate-300 font-mono text-[11px] text-slate-600">
+                VỊ THẾ: Lãnh đạo tập đoàn điện tử – bán dẫn trụ cột Hàn Quốc
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 THẺ NHÂN VẬT PHỤ (7 CỘT - LƯỚI 2x2) -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Thẻ phụ 1: Park Geun-hye -->
+          <div class="perspective-1000 min-h-[210px] cursor-pointer" onclick="flipCard(this)">
+            <div class="card-inner relative w-full h-full transition-transform duration-700 preserve-3d">
+              <div class="backface-hidden absolute inset-0 rounded-2xl bg-steel border border-slate-700 hover:border-brass/70 p-5 flex flex-col justify-between">
+                <div class="flex justify-between items-center">
+                  <span class="font-mono text-[11px] text-slate-400">HỒ SƠ #002</span>
+                  <span class="font-mono text-[11px] text-brass">LẬT ↻</span>
+                </div>
+                <div class="flex items-center gap-3.5 my-2">
+                  <div class="w-12 h-12 rounded-xl bg-crimson/20 border border-crimson/50 flex items-center justify-center font-serif font-bold text-crimson shrink-0">PGH</div>
+                  <div>
+                    <h4 class="font-serif text-lg font-bold text-white">Park Geun-hye</h4>
+                    <p class="font-mono text-[11px] text-slate-400">Cựu Tổng thống Hàn Quốc (2013–2017)</p>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-300">Người đứng đầu Nhà nước bị luận tội sau bê bối tham nhũng và nhận hối lộ từ tập đoàn lớn.</p>
+              </div>
+              <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-parchment text-slate-900 border border-brass p-5 flex flex-col justify-between overflow-y-auto">
+                <div>
+                  <div class="font-mono text-[11px] font-bold text-crimson mb-1">CỰU TỔNG THỐNG HÀN QUỐC</div>
+                  <p class="text-xs leading-relaxed">Bị Quốc hội Hàn Quốc luận tội vào tháng 12/2016 sau khi bê bối để người thân cận Choi Soon-sil can thiệp công việc chính phủ và tiếp nhận các khoản hỗ trợ tài chính/hối lộ từ Samsung bị phanh phui.</p>
+                </div>
+                <span class="font-mono text-[10px] text-slate-500">VAI TRÒ: Quyền lực chính trị trung tâm vụ án</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Thẻ phụ 2: Choi Soon-sil -->
+          <div class="perspective-1000 min-h-[210px] cursor-pointer" onclick="flipCard(this)">
+            <div class="card-inner relative w-full h-full transition-transform duration-700 preserve-3d">
+              <div class="backface-hidden absolute inset-0 rounded-2xl bg-steel border border-slate-700 hover:border-brass/70 p-5 flex flex-col justify-between">
+                <div class="flex justify-between items-center">
+                  <span class="font-mono text-[11px] text-slate-400">HỒ SƠ #003</span>
+                  <span class="font-mono text-[11px] text-brass">LẬT ↻</span>
+                </div>
+                <div class="flex items-center gap-3.5 my-2">
+                  <div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/50 flex items-center justify-center font-serif font-bold text-amber-400 shrink-0">CSS</div>
+                  <div>
+                    <h4 class="font-serif text-lg font-bold text-white">Choi Soon-sil</h4>
+                    <p class="font-mono text-[11px] text-slate-400">Nhân vật thân cận Tổng thống Park</p>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-300">Cá nhân không giữ chức vụ công nhưng tác động tới hoạt động của Tổng thống và nhận tài trợ từ Samsung.</p>
+              </div>
+              <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-parchment text-slate-900 border border-brass p-5 flex flex-col justify-between overflow-y-auto">
+                <div>
+                  <div class="font-mono text-[11px] font-bold text-crimson mb-1">CẦU NỐI BÊ BỐI CHÍNH TRỊ</div>
+                  <p class="text-xs leading-relaxed">Samsung đã chi các khoản tài trợ huấn luyện cưỡi ngựa cho con gái Choi và hỗ trợ một số tổ chức liên quan để đổi lấy sự ủng hộ chính trị đối với quá trình kế nhiệm và sáp nhập tập đoàn.</p>
+                </div>
+                <span class="font-mono text-[10px] text-slate-500">MỐC PHANH PHUI: Năm 2016</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Thẻ phụ 3: Yoon Suk-yeol -->
+          <div class="perspective-1000 min-h-[210px] cursor-pointer" onclick="flipCard(this)">
+            <div class="card-inner relative w-full h-full transition-transform duration-700 preserve-3d">
+              <div class="backface-hidden absolute inset-0 rounded-2xl bg-steel border border-slate-700 hover:border-brass/70 p-5 flex flex-col justify-between">
+                <div class="flex justify-between items-center">
+                  <span class="font-mono text-[11px] text-slate-400">HỒ SƠ #004</span>
+                  <span class="font-mono text-[11px] text-brass">LẬT ↻</span>
+                </div>
+                <div class="flex items-center gap-3.5 my-2">
+                  <div class="w-12 h-12 rounded-xl bg-emeraldDeep/30 border border-emerald-500/50 flex items-center justify-center font-serif font-bold text-emerald-400 shrink-0">YSY</div>
+                  <div>
+                    <h4 class="font-serif text-lg font-bold text-white">Yoon Suk-yeol</h4>
+                    <p class="font-mono text-[11px] text-slate-400">Tổng thống Hàn Quốc (từ 2022)</p>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-300">Người ký quyết định ân xá đặc biệt cho Lee Jae-yong vào ngày 12/8/2022 vì mục tiêu phục hồi kinh tế.</p>
+              </div>
+              <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-parchment text-slate-900 border border-brass p-5 flex flex-col justify-between overflow-y-auto">
+                <div>
+                  <div class="font-mono text-[11px] font-bold text-emeraldDeep mb-1">QUYẾT ĐỊNH ÂN XÁ 12/08/2022</div>
+                  <p class="text-xs leading-relaxed">Theo đuổi chính sách thúc đẩy khu vực tư nhân, kỳ vọng khôi phục quyền kinh doanh cho lãnh đạo Samsung sẽ đẩy mạnh đầu tư công nghệ, tạo việc làm và giúp Hàn Quốc vượt qua khó khăn kinh tế 2022.</p>
+                </div>
+                <span class="font-mono text-[10px] text-slate-500">HIỆU LỰC ÂN XÁ: 15/08/2022</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Thẻ phụ 4: Lee Kun-hee & Shin Dong-bin -->
+          <div class="perspective-1000 min-h-[210px] cursor-pointer" onclick="flipCard(this)">
+            <div class="card-inner relative w-full h-full transition-transform duration-700 preserve-3d">
+              <div class="backface-hidden absolute inset-0 rounded-2xl bg-steel border border-slate-700 hover:border-brass/70 p-5 flex flex-col justify-between">
+                <div class="flex justify-between items-center">
+                  <span class="font-mono text-[11px] text-slate-400">HỒ SƠ #005</span>
+                  <span class="font-mono text-[11px] text-brass">LẬT ↻</span>
+                </div>
+                <div class="flex items-center gap-3.5 my-2">
+                  <div class="w-12 h-12 rounded-xl bg-slate-700 border border-slate-500 flex items-center justify-center font-serif font-bold text-slate-200 shrink-0">L&amp;S</div>
+                  <div>
+                    <h4 class="font-serif text-lg font-bold text-white">Lee Kun-hee &amp; Shin Dong-bin</h4>
+                    <p class="font-mono text-[11px] text-slate-400">Bối cảnh Chaebol &amp; Ân xá mở rộng</p>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-300">Cố Chủ tịch Samsung thế hệ 2 và Chủ tịch Tập đoàn Lotte (cùng được ân xá đợt tháng 8/2022).</p>
+              </div>
+              <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-parchment text-slate-900 border border-brass p-5 flex flex-col justify-between overflow-y-auto">
+                <div>
+                  <div class="font-mono text-[11px] font-bold text-slate-700 mb-1">MẮT XÍCH CHAEBOL</div>
+                  <p class="text-xs leading-relaxed"><strong>Lee Kun-hee (1942–2020):</strong> Lâm bệnh năm 2014, mở đầu quá trình chuyển giao quyền lực cấp bách tại Samsung. <strong>Shin Dong-bin:</strong> Chủ tịch Lotte cùng nhận ân xá 8/2022, cho thấy chính sách ân xá diện rộng với lãnh đạo doanh nghiệp lớn.</p>
+                </div>
+                <span class="font-mono text-[10px] text-slate-500">HỆ SINH THÁI TẬP ĐOÀN HÀN QUỐC</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MỤC 2: TIMELINE DIỄN BIẾN VỤ ÁN (HIỆU ỨNG TRẢI THẢM & DẢI POP-UP)
+       ===================================================================== -->
+  <section id="sec-2" class="py-20 px-4 border-b border-slate-800 bg-obsidian/60">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-mono text-xs text-brass tracking-widest uppercase">PHÂN KHU 02 // DÒNG THỜI GIAN SỰ KIỆN</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">Biên niên sử Vụ án &amp; Quyết định Ân xá (2014–2022)</h2>
+          <p class="text-slate-400 text-sm mt-2">Bấm <strong>"Trải Thảm Dòng Thời Gian"</strong> để mở tuần tự 8 mốc sự kiện, sau đó bấm vào từng mốc để xem giải mã theo dải.</p>
+        </div>
+        <button onclick="unrollTimeline()" class="px-5 py-2.5 rounded-xl bg-brass hover:bg-amber-400 text-obsidian font-mono text-xs font-bold transition shrink-0 shadow-md">
+          📜 Trải Thảm Dòng Thời Gian
+        </button>
+      </div>
+
+      <!-- Danh sách 8 mốc sự kiện -->
+      <div id="timelineContainer" class="relative border-l-2 border-brass/50 ml-3 sm:ml-6 space-y-4">
+        <!-- Render bằng JS -->
+      </div>
+    </div>
+
+    <!-- Modal Pop-up Dải Thông Tin (Ribbon Pop-up) -->
+    <div id="timelineModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" onclick="closeTimelineModal(event)">
+      <div class="max-w-2xl w-full space-y-3" onclick="event.stopPropagation()">
+        <div class="flex justify-between items-center text-white mb-1">
+          <span class="font-mono text-xs text-brass">GIẢI MÃ HỒ SƠ SỰ KIỆN</span>
+          <button onclick="closeTimelineModal()" class="px-3 py-1 rounded-lg bg-steel hover:bg-crimson text-xs font-mono transition">✕ Đóng [ESC]</button>
+        </div>
+        <div id="ribbonContent" class="space-y-3">
+          <!-- 3 Dải thông tin trượt ngang render bằng JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MỤC 3: MỨC ĐỘ NGHIÊM TRỌNG CỦA VỤ ÁN (TỦ HỒ SƠ 3 NGĂN ĐỘC QUYỀN)
+       ===================================================================== -->
+  <section id="sec-3" class="py-20 px-4 border-b border-slate-800">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-10">
+        <span class="font-mono text-xs text-brass tracking-widest uppercase">PHÂN KHU 03 // TỦ LƯU TRỮ MẬT</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">Mức độ Nghiêm trọng của Vụ án</h2>
+        <p class="text-slate-400 text-sm mt-2">Bấm kéo từng ngăn tủ hồ sơ bên dưới để soi chiếu 3 khía cạnh tác động (mỗi thời điểm chỉ mở được 1 ngăn).</p>
+      </div>
+
+      <!-- Tủ hồ sơ 3 ngăn -->
+      <div class="bg-steel/90 border-2 border-slate-700 rounded-3xl p-4 sm:p-6 shadow-2xl space-y-4">
+        <!-- Ngăn 1 -->
+        <div id="drawer-1" class="drawer-box rounded-2xl bg-obsidian border border-slate-700 overflow-hidden">
+          <button onclick="toggleDrawer(1)" class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-slate-800/60 transition">
+            <div>
+              <span class="font-mono text-xs text-brass block">NGĂN 01 // LIÊM CHÍNH CÔNG QUYỀN</span>
+              <span class="font-serif text-lg sm:text-xl font-bold text-white">Xói mòn Tính Liêm chính Bộ máy Công quyền &amp; Niềm tin Xã hội</span>
+            </div>
+            <div class="w-12 h-7 rounded-md bg-slate-800 border-2 border-brass/70 flex items-center justify-center shrink-0">
+              <div class="w-6 h-1.5 rounded-full bg-brass"></div>
+            </div>
+          </button>
+          <div id="drawer-body-1" class="hidden px-6 pb-6 pt-2 border-t border-brass/30 bg-gradient-to-b from-brass/10 to-transparent">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div class="md:col-span-4 bg-obsidian/90 border border-brass/40 rounded-xl p-4 flex flex-col items-center justify-center text-center">
+                <svg class="w-24 h-24 text-brass mb-2" viewBox="0 0 100 100" fill="none">
+                  <path d="M50 15L85 32H15L50 15Z" stroke="currentColor" stroke-width="3"/>
+                  <rect x="22" y="36" width="8" height="36" fill="currentColor" opacity="0.7"/>
+                  <rect x="46" y="36" width="8" height="36" fill="currentColor" opacity="0.7"/>
+                  <rect x="70" y="36" width="8" height="36" fill="currentColor" opacity="0.7"/>
+                  <path d="M12 78H88" stroke="#B8292F" stroke-width="4" stroke-dasharray="6 4"/>
+                  <circle cx="72" cy="65" r="10" fill="#B8292F" class="animate-ping" opacity="0.5"/>
+                </svg>
+                <span class="font-mono text-[11px] text-brass">CẢNH BÁO: LỢI ÍCH VẬT CHẤT XÂM NHẬP CHÍNH SÁCH</span>
+              </div>
+              <div class="md:col-span-8 text-sm sm:text-base text-slate-200 leading-relaxed space-y-2">
+                <p>Vụ án liên quan trực tiếp đến hành vi <strong>đưa hối lộ giữa lãnh đạo một tập đoàn kinh tế lớn với người đứng đầu Nhà nước</strong>. Đây không chỉ là vi phạm kinh doanh thông thường mà đặt ra vấn đề nghiêm trọng về tính liêm chính của bộ máy công quyền.</p>
+                <p>Khi doanh nghiệp có thể tìm kiếm sự ưu ái thông qua lợi ích vật chất, nguyên tắc cạnh tranh bình đẳng và tính minh bạch của các quyết định công sẽ bị tổn hại, làm suy giảm niềm tin của công chúng.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ngăn 2 -->
+        <div id="drawer-2" class="drawer-box rounded-2xl bg-obsidian border border-slate-700 overflow-hidden">
+          <button onclick="toggleDrawer(2)" class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-slate-800/60 transition">
+            <div>
+              <span class="font-mono text-xs text-brass block">NGĂN 02 // QUẢN TRỊ &amp; CỔ ĐÔNG</span>
+              <span class="font-serif text-lg sm:text-xl font-bold text-white">Xung đột Lợi ích Quản trị &amp; Quyền lợi Cổ đông</span>
+            </div>
+            <div class="w-12 h-7 rounded-md bg-slate-800 border-2 border-brass/70 flex items-center justify-center shrink-0">
+              <div class="w-6 h-1.5 rounded-full bg-brass"></div>
+            </div>
+          </button>
+          <div id="drawer-body-2" class="hidden px-6 pb-6 pt-2 border-t border-brass/30 bg-gradient-to-b from-brass/10 to-transparent">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div class="md:col-span-4 bg-obsidian/90 border border-brass/40 rounded-xl p-4 flex flex-col items-center justify-center text-center">
+                <svg class="w-24 h-24 text-brass mb-2" viewBox="0 0 100 100" fill="none">
+                  <circle cx="50" cy="50" r="18" stroke="currentColor" stroke-width="3" fill="rgba(212,175,55,0.2)"/>
+                  <circle cx="20" cy="25" r="8" stroke="#94A3B8" stroke-width="2"/>
+                  <circle cx="80" cy="25" r="8" stroke="#94A3B8" stroke-width="2"/>
+                  <circle cx="20" cy="75" r="8" stroke="#94A3B8" stroke-width="2"/>
+                  <circle cx="80" cy="75" r="8" stroke="#94A3B8" stroke-width="2"/>
+                  <path d="M27 30L37 40M73 30L63 40M27 70L37 60M73 70L63 60" stroke="#B8292F" stroke-width="2"/>
+                </svg>
+                <span class="font-mono text-[11px] text-brass">THƯƠNG VỤ SÁP NHẬP SAMSUNG C&amp;T – CHEIL (2015)</span>
+              </div>
+              <div class="md:col-span-8 text-sm sm:text-base text-slate-200 leading-relaxed space-y-2">
+                <p>Vụ án gắn liền với thương vụ sáp nhập năm 2015 nhằm củng cố quyền kiểm soát tập đoàn cho gia đình sáng lập, với sự bỏ phiếu thuận gây tranh cãi của <strong>Quỹ Hưu trí Quốc gia Hàn Quốc (NPS)</strong>.</p>
+                <p>Điều này cho thấy lợi ích của các cổ đông đại chúng, người lao động và các bên liên quan có thể bị đặt vào mối quan hệ bất lợi trước mục tiêu thâu tóm và duy trì quyền lực quản lý của gia đình sở hữu.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ngăn 3 -->
+        <div id="drawer-3" class="drawer-box rounded-2xl bg-obsidian border border-slate-700 overflow-hidden">
+          <button onclick="toggleDrawer(3)" class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-slate-800/60 transition">
+            <div>
+              <span class="font-mono text-xs text-brass block">NGĂN 03 // KHỦNG HOẢNG CHÍNH TRỊ</span>
+              <span class="font-serif text-lg sm:text-xl font-bold text-white">Trầm trọng hóa Khủng hoảng Chính trị &amp; Trách nhiệm Giải trình</span>
+            </div>
+            <div class="w-12 h-7 rounded-md bg-slate-800 border-2 border-brass/70 flex items-center justify-center shrink-0">
+              <div class="w-6 h-1.5 rounded-full bg-brass"></div>
+            </div>
+          </button>
+          <div id="drawer-body-3" class="hidden px-6 pb-6 pt-2 border-t border-brass/30 bg-gradient-to-b from-brass/10 to-transparent">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div class="md:col-span-4 bg-obsidian/90 border border-brass/40 rounded-xl p-4 flex flex-col items-center justify-center text-center">
+                <svg class="w-24 h-24 text-crimson mb-2" viewBox="0 0 100 100" fill="none">
+                  <rect x="18" y="35" width="14" height="45" rx="2" transform="rotate(-18 18 35)" fill="currentColor" opacity="0.8"/>
+                  <rect x="44" y="38" width="14" height="45" rx="2" transform="rotate(-10 44 38)" fill="currentColor" opacity="0.9"/>
+                  <rect x="70" y="40" width="14" height="45" rx="2" fill="#D4AF37"/>
+                </svg>
+                <span class="font-mono text-[11px] text-crimson">HIỆU ỨNG DOMINO: LUẬN TỘI TỔNG THỐNG 12/2016</span>
+              </div>
+              <div class="md:col-span-8 text-sm sm:text-base text-slate-200 leading-relaxed space-y-2">
+                <p>Vụ bê bối Choi Soon-sil – Park Geun-hye đã thổi bùng làn sóng phản ứng xã hội dữ dội và dẫn tới việc Quốc hội Hàn Quốc luận tội Tổng thống vào tháng 12/2016. Sự dính líu tài chính của Samsung làm trầm trọng thêm cuộc khủng hoảng chính trị quốc gia.</p>
+                <p>Do đó, bản án đối với Lee Jae-yong mang ý nghĩa khẳng định <strong>trách nhiệm giải trình của các tập đoàn lớn (chaebol)</strong> trước pháp luật, chứ không chỉ là vấn đề của một cá nhân.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ghi chú phương pháp luận khách quan -->
+      <div class="mt-6 p-4 rounded-xl bg-steel/60 border border-slate-700 text-xs text-slate-300 flex items-start gap-3">
+        <span class="text-brass font-bold text-base">⚖️</span>
+        <p><strong>Nguyên tắc khách quan học thuật:</strong> Phân tích tập trung vào các kết luận đã được tòa án xác định (trọng tâm là hành vi đưa hối lộ) và tác động kinh tế – xã hội của vụ việc; phân biệt rõ mức độ nghiêm trọng của hành vi với việc suy diễn cá nhân ngoài bản án.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MỤC 4: VÌ SAO CHÍNH PHỦ HÀN QUỐC ÂN XÁ? (BÀN CÂN CÔNG LÝ & KINH TẾ)
+       ===================================================================== -->
+  <section id="sec-4" class="py-20 px-4 border-b border-slate-800 bg-obsidian/70">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-mono text-xs text-brass tracking-widest uppercase">PHÂN KHU 04 // BÀI TOÁN ĐÁNH ĐỔI CHÍNH SÁCH</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">Bàn cân Công lý &amp; Kinh tế (Tháng 8/2022)</h2>
+          <p class="text-slate-400 text-sm mt-2">Bấm đặt từng quả cân luận điểm lên hai đĩa cân để quan sát sự dịch chuyển trọng tâm chính sách và xem phiếu giải trình chi tiết.</p>
+        </div>
+        <div class="flex gap-2 shrink-0">
+          <button onclick="placeAllWeights()" class="px-4 py-2 rounded-xl bg-brass hover:bg-amber-400 text-obsidian font-mono text-xs font-bold transition">
+            ⚖️ Mô phỏng Quyết định 12/8/2022
+          </button>
+          <button onclick="resetScale()" class="px-4 py-2 rounded-xl bg-steel hover:bg-slate-700 border border-slate-600 text-slate-200 font-mono text-xs transition">
+            ↺ Đặt lại
+          </button>
+        </div>
+      </div>
+
+      <!-- Khu vực trực quan Bàn Cân -->
+      <div class="bg-steel/70 border border-slate-700 rounded-3xl p-6 sm:p-8 mb-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Khay Trái: Động lực Kinh tế -->
+          <div class="lg:col-span-4 space-y-3">
+            <div class="font-mono text-xs font-bold text-emerald-400 uppercase tracking-wider border-b border-emerald-500/30 pb-2">
+              ◀ ĐĨA TRÁI: ĐỘNG LỰC KINH TẾ &amp; CHÍNH PHỦ
+            </div>
+            <div id="leftWeightsTray" class="space-y-2.5">
+              <!-- Render bằng JS -->
+            </div>
+          </div>
+
+          <!-- Cân Đĩa Trung Tâm -->
+          <div class="lg:col-span-4 flex flex-col items-center justify-center py-4">
+            <div class="relative w-64 h-52 flex flex-col items-center justify-end">
+              <!-- Đòn cân xoay -->
+              <div id="scaleBeam" class="w-56 h-2 bg-gradient-to-r from-emerald-400 via-brass to-crimson rounded-full transition-transform duration-700 ease-out relative flex justify-between items-center" style="transform: rotate(0deg);">
+                <!-- Đĩa trái -->
+                <div class="flex flex-col items-center -ml-4 mt-14">
+                  <div class="w-0.5 h-12 bg-brass/70"></div>
+                  <div class="w-20 h-3 rounded-b-full bg-emerald-400/90 shadow-lg flex items-center justify-center">
+                    <span id="leftWeightScore" class="font-mono text-[10px] font-bold text-obsidian -mt-5 bg-emerald-300 px-1.5 rounded">0 đv</span>
+                  </div>
+                </div>
+                <!-- Trục tâm -->
+                <div class="w-4 h-4 rounded-full bg-brass border-2 border-obsidian shadow"></div>
+                <!-- Đĩa phải -->
+                <div class="flex flex-col items-center -mr-4 mt-14">
+                  <div class="w-0.5 h-12 bg-brass/70"></div>
+                  <div class="w-20 h-3 rounded-b-full bg-crimson/90 shadow-lg flex items-center justify-center">
+                    <span id="rightWeightScore" class="font-mono text-[10px] font-bold text-white -mt-5 bg-crimson px-1.5 rounded">0 đv</span>
+                  </div>
+                </div>
+              </div>
+              <!-- Trụ đứng & Đế cân -->
+              <div class="w-2.5 h-32 bg-gradient-to-b from-brass to-amber-800 rounded-t"></div>
+              <div class="w-32 h-4 bg-brass rounded-t-xl shadow-lg"></div>
+            </div>
+            <p id="scaleStatusText" class="font-mono text-xs text-center text-slate-300 mt-4 px-2">
+              Bấm vào các quả cân hai bên để đặt lên đĩa cân.
+            </p>
+          </div>
+
+          <!-- Khay Phải: Nguyên tắc Pháp luật -->
+          <div class="lg:col-span-4 space-y-3">
+            <div class="font-mono text-xs font-bold text-rose-400 uppercase tracking-wider border-b border-rose-500/30 pb-2">
+              ĐĨA PHẢI: PHÁP LUẬT &amp; LO NGẠI XÃ HỘI ▶
+            </div>
+            <div id="rightWeightsTray" class="space-y-2.5">
+              <!-- Render bằng JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Phiếu Giải Trình Chi Tiết Quả Cân Đang Chọn -->
+        <div id="weightDetailCard" class="mt-6 rounded-2xl bg-parchment text-slate-900 p-5 border-l-4 border-brass shadow-inner">
+          <div class="font-mono text-xs text-slate-500 uppercase mb-1">PHIẾU GIẢI TRÌNH LUẬN ĐIỂM</div>
+          <h4 id="weightDetailTitle" class="font-serif text-lg font-bold text-slate-900">Chọn một quả cân bất kỳ để đọc phân tích chi tiết</h4>
+          <p id="weightDetailDesc" class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+            Quyết định ân xá ngày 12/8/2022 phản ánh sự lựa chọn chính sách có tính đánh đổi: Chính phủ đặt kỳ vọng vào đầu tư công nghệ và phục hồi kinh tế trong bối cảnh khủng hoảng 2022, trong khi một bộ phận xã hội lo ngại về tính bình đẳng trước pháp luật.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MỤC 5: PHÂN TÍCH DƯỚI GÓC ĐỘ KINH TẾ CHÍNH TRỊ (CỖ MÁY 3 TẦNG)
+       ===================================================================== -->
+  <section id="sec-5" class="py-20 px-4 border-b border-slate-800">
+    <div class="max-w-6xl mx-auto space-y-10">
+      <div>
+        <span class="font-mono text-xs text-brass tracking-widest uppercase">PHÂN KHU 05 // LÝ LUẬN KINH TẾ CHÍNH TRỊ MÁC – LÊNIN</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">Cỗ máy Phân tích Hệ thống (3 Tầng Lý luận)</h2>
+        <p class="text-slate-400 text-sm mt-2">Tương tác với từng trạm phân tích để đi từ sự hình thành tập đoàn lớn đến mối quan hệ với Nhà nước tư bản.</p>
+      </div>
+
+      <!-- TRẠM 1: TÍCH TỤ & TẬP TRUNG TƯ BẢN -->
+      <div class="rounded-3xl bg-steel/80 border border-slate-700 p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-700 pb-4 mb-6">
+          <div>
+            <span class="font-mono text-xs text-brass">TRẠM 01 // TÍCH LŨY &amp; QUY MÔ TƯ BẢN</span>
+            <h3 class="font-serif text-2xl font-bold text-white">Tích tụ Tư bản &amp; Tập trung Tư bản</h3>
+          </div>
+          <div class="flex gap-2">
+            <button id="btnAccumulate" onclick="toggleCapitalLever('accumulate')" class="px-3.5 py-2 rounded-xl bg-obsidian border border-brass/60 text-brass font-mono text-xs hover:bg-brass hover:text-obsidian transition">
+              ⚙️ Gạt Tích tụ Tư bản
+            </button>
+            <button id="btnCentralize" onclick="toggleCapitalLever('centralize')" class="px-3.5 py-2 rounded-xl bg-obsidian border border-emerald-500/60 text-emerald-400 font-mono text-xs hover:bg-emerald-500 hover:text-obsidian transition">
+              🔗 Gạt Tập trung Tư bản
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 bg-obsidian rounded-2xl p-6 border border-slate-800 text-center">
+            <div class="flex items-center justify-center gap-4 my-4">
+              <div id="gearCore" class="w-24 h-24 rounded-full border-4 border-dashed border-brass flex items-center justify-center text-brass font-mono text-xs font-bold transition-all duration-500">
+                CHAEBOL
+              </div>
+              <div id="socialCapitalRing" class="px-4 py-3 rounded-xl bg-steel border border-slate-600 font-mono text-xs text-slate-300 transition-all duration-500">
+                Tổng tư bản xã hội:<br><strong id="socialCapitalLabel" class="text-brass">Mức cơ sở (100%)</strong>
+              </div>
+            </div>
+            <p id="leverFeedback" class="text-xs font-mono text-slate-400 mt-2">
+              Bấm 2 nút gạt phía trên để quan sát cơ chế tăng quy mô tư bản cá biệt.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-2xl bg-obsidian/80 border border-slate-700">
+              <h4 class="font-bold text-brass mb-1.5">1. Tích tụ tư bản</h4>
+              <p class="text-slate-300 text-xs leading-relaxed">
+                Là sự tăng thêm quy mô tư bản cá biệt bằng cách <strong>tư bản hóa giá trị thặng dư</strong>. Quá trình này làm tăng quy mô tư bản cá biệt <em>đồng thời làm tăng tổng quy mô tư bản xã hội</em>.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-obsidian/80 border border-slate-700">
+              <h4 class="font-bold text-emerald-400 mb-1.5">2. Tập trung tư bản</h4>
+              <p class="text-slate-300 text-xs leading-relaxed">
+                Là sự tăng quy mô tư bản cá biệt thông qua <strong>hợp nhất, sáp nhập các tư bản có sẵn</strong> (như thương vụ Samsung C&amp;T – Cheil Industries 2015), <em>không trực tiếp làm tăng tổng tư bản xã hội</em> tại thời điểm hợp nhất.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRẠM 2: 4 HÌNH THỨC TỔ CHỨC ĐỘC QUYỀN -->
+      <div class="rounded-3xl bg-steel/80 border border-slate-700 p-6 sm:p-8">
+        <div class="mb-6">
+          <span class="font-mono text-xs text-brass">TRẠM 02 // PHÂN LOẠI TỔ CHỨC ĐỘC QUYỀN</span>
+          <h3 class="font-serif text-2xl font-bold text-white">Định vị Sức mạnh Độc quyền của Samsung</h3>
+          <p class="text-slate-400 text-xs mt-1">Bấm vào từng thẻ mô hình bên dưới để đối chiếu lý luận với thực tiễn tập đoàn Samsung.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+          <button onclick="selectMonopolyForm('cartel')" class="monopoly-btn text-left p-5 rounded-2xl bg-obsidian border border-slate-700 hover:border-brass transition">
+            <span class="font-mono text-xs text-slate-400">HÌNH THỨC 01</span>
+            <h4 class="font-serif text-xl font-bold text-white mt-1">Cartel</h4>
+            <p class="text-xs text-slate-400 mt-2">Thỏa thuận về giá cả, sản lượng và phân chia thị trường nhưng vẫn độc lập sản xuất.</p>
+          </button>
+
+          <button onclick="selectMonopolyForm('syndicate')" class="monopoly-btn text-left p-5 rounded-2xl bg-obsidian border border-slate-700 hover:border-brass transition">
+            <span class="font-mono text-xs text-slate-400">HÌNH THỨC 02</span>
+            <h4 class="font-serif text-xl font-bold text-white mt-1">Syndicate</h4>
+            <p class="text-xs text-slate-400 mt-2">Thống nhất một đầu mối mua bán chung nhằm kiểm soát khâu tiêu thụ sản phẩm.</p>
+          </button>
+
+          <button onclick="selectMonopolyForm('trust')" class="monopoly-btn text-left p-5 rounded-2xl bg-obsidian border border-slate-700 hover:border-brass transition">
+            <span class="font-mono text-xs text-slate-400">HÌNH THỨC 03</span>
+            <h4 class="font-serif text-xl font-bold text-white mt-1">Trust</h4>
+            <p class="text-xs text-slate-400 mt-2">Nhiều doanh nghiệp hợp nhất thành một tổ chức thống nhất cả quản lý lẫn sản xuất.</p>
+          </button>
+
+          <button onclick="selectMonopolyForm('concern')" class="monopoly-btn relative text-left p-5 rounded-2xl bg-obsidian border-2 border-brass/70 hover:border-brass transition">
+            <span class="font-mono text-xs text-brass font-bold">HÌNH THỨC 04 ★</span>
+            <h4 class="font-serif text-xl font-bold text-white mt-1">Concern</h4>
+            <p class="text-xs text-slate-300 mt-2">Tập đoàn đa ngành kiểm soát chung về tài chính và quyền sở hữu.</p>
+          </button>
+        </div>
+
+        <div id="monopolyDetailBox" class="p-5 rounded-2xl bg-parchment text-slate-900 border-l-4 border-brass text-sm leading-relaxed">
+          <strong>Gợi ý phân tích:</strong> Bấm vào thẻ <strong>Concern</strong> để xem đối chiếu chính xác vị thế của Samsung trên thị trường bán dẫn toàn cầu.
+        </div>
+      </div>
+
+      <!-- TRẠM 3: CHỦ NGHĨA TƯ BẢN ĐỘC QUYỀN NHÀ NƯỚC -->
+      <div class="rounded-3xl bg-steel/80 border border-slate-700 p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-700 pb-4 mb-6">
+          <div>
+            <span class="font-mono text-xs text-brass">TRẠM 03 // QUAN HỆ NHÀ NƯỚC – TẬP ĐOÀN</span>
+            <h3 class="font-serif text-2xl font-bold text-white">Chủ nghĩa Tư bản Độc quyền Nhà nước &amp; Mâu thuẫn Pháp lý</h3>
+          </div>
+          <div class="flex bg-obsidian p-1 rounded-xl border border-slate-700 shrink-0">
+            <button id="modeSynergyBtn" onclick="setStateMode('synergy')" class="px-3.5 py-2 rounded-lg font-mono text-xs font-bold bg-emeraldDeep text-white transition">
+              Chế độ 1: Cộng sinh Kinh tế
+            </button>
+            <button id="modeConflictBtn" onclick="setStateMode('conflict')" class="px-3.5 py-2 rounded-lg font-mono text-xs text-slate-400 hover:text-white transition">
+              Chế độ 2: Xung đột &amp; Rủi ro
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center mb-6">
+          <div class="p-5 rounded-2xl bg-obsidian border border-brass/50 text-center">
+            <div class="font-mono text-xs text-brass">CỰC KINH TẾ</div>
+            <div class="font-serif text-xl font-bold text-white mt-1">Tập đoàn Lớn (Samsung)</div>
+            <p class="text-xs text-slate-400 mt-1">Vốn lớn • Công nghệ lõi • Xuất khẩu • Việc làm</p>
+          </div>
+
+          <div id="statePipeline" class="p-4 rounded-2xl bg-emeraldDeep/20 border-2 border-emerald-500 text-center transition-all">
+            <div id="pipelineLabel" class="font-mono text-xs font-bold text-emerald-400">⇄ LUỒNG CỘNG SINH PHÁT TRIỂN</div>
+            <p id="pipelineDesc" class="text-xs text-slate-200 mt-1.5">
+              Nhà nước hỗ trợ R&amp;D, hạ tầng, thuế, ngoại giao kinh tế ↔ Tập đoàn thúc đẩy GDP, xuất khẩu và việc làm.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-obsidian border border-slate-600 text-center">
+            <div class="font-mono text-xs text-slate-400">CỰC CHÍNH TRỊ – PHÁP LÝ</div>
+            <div class="font-serif text-xl font-bold text-white mt-1">Nhà nước (Chính phủ Hàn Quốc)</div>
+            <p class="text-xs text-slate-400 mt-1">Hoạch định chính sách • Pháp luật • Quyền ân xá</p>
+          </div>
+        </div>
+
+        <div id="stateAnalysisText" class="text-sm text-slate-200 leading-relaxed space-y-2 bg-obsidian/70 p-5 rounded-2xl border border-slate-700">
+          <p><strong>1. Mặt tích cực (Cộng sinh kinh tế):</strong> Trong nền kinh tế hiện đại, Nhà nước cần các doanh nghiệp có năng lực công nghệ và sản xuất lớn để dẫn dắt tăng trưởng và cạnh tranh quốc tế; ngược lại tập đoàn hưởng lợi từ hạ tầng và chính sách hỗ trợ ngành.</p>
+          <p class="text-xs text-slate-400"><em>Lưu ý lý luận:</em> Chủ nghĩa tư bản độc quyền nhà nước là khung phân tích cấp độ hệ thống; không thể chỉ dựa vào một quyết định ân xá để kết luận toàn bộ bộ máy Nhà nước Hàn Quốc bị Samsung chi phối hoàn toàn.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MỤC 6: HỒ SƠ KẾT LUẬN, GÓC PHÁN QUYẾT & TÀI LIỆU THAM KHẢO
+       ===================================================================== -->
+  <section id="sec-6" class="py-20 px-4">
+    <div class="max-w-5xl mx-auto space-y-12">
+      <!-- Phần 1: Mở Niêm Phong Hồ Sơ Tổng Kết -->
+      <div>
+        <div class="mb-6">
+          <span class="font-mono text-xs text-brass tracking-widest uppercase">PHÂN KHU 06 // TỔNG KẾT HỒ SƠ</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">Kết luận &amp; Bài học Rút ra</h2>
+        </div>
+
+        <div id="conclusionSealedBox" class="rounded-3xl bg-steel border-2 border-brass/60 p-8 text-center shadow-2xl">
+          <div class="inline-block px-4 py-1.5 rounded bg-crimson text-white font-mono text-xs font-bold tracking-widest mb-4">
+            TEM NIÊM PHONG // KẾT LUẬN PHÂN TÍCH
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-white mb-3">Bản Đúc Kết Cuối Cùng Về Quyền Lực Kinh Tế &amp; Pháp Luật</h3>
+          <p class="text-sm text-slate-300 max-w-xl mx-auto mb-6">Bấm tháo niêm phong để mở 3 luận điểm tổng kết cốt lõi của toàn bộ chuyên đề.</p>
+          <button onclick="unsealConclusion()" class="px-6 py-3 rounded-xl bg-brass hover:bg-amber-400 text-obsidian font-mono text-xs font-bold transition shadow-lg">
+            🔓 Tháo Niêm Phong Hồ Sơ Kết Luận
+          </button>
+        </div>
+
+        <div id="conclusionUnsealedCards" class="hidden grid-cols-1 md:grid-cols-3 gap-5 mt-6">
+          <div class="rounded-2xl bg-parchment text-slate-900 p-6 border-t-4 border-brass shadow-xl">
+            <span class="font-mono text-xs font-bold text-brass">BÀI HỌC 01</span>
+            <h4 class="font-serif text-lg font-bold mt-1 mb-2">Quy luật Tích tụ &amp; Sức ảnh hưởng</h4>
+            <p class="text-xs sm:text-sm leading-relaxed text-slate-700">Quá trình tích tụ và tập trung tư bản tạo nên các tập đoàn lớn có lợi thế về vốn, công nghệ và khả năng tác động mạnh mẽ đến nền kinh tế quốc gia.</p>
+          </div>
+          <div class="rounded-2xl bg-parchment text-slate-900 p-6 border-t-4 border-crimson shadow-xl">
+            <span class="font-mono text-xs font-bold text-crimson">BÀI HỌC 02</span>
+            <h4 class="font-serif text-lg font-bold mt-1 mb-2">Ranh giới Hỗ trợ &amp; Đặc quyền</h4>
+            <p class="text-xs sm:text-sm leading-relaxed text-slate-700">Khi tập đoàn giữ vai trò trụ cột, Nhà nước có xu hướng cân nhắc lợi ích của họ trong chính sách, nhưng điều đó không đồng nghĩa doanh nghiệp được đứng ngoài khuôn khổ pháp luật.</p>
+          </div>
+          <div class="rounded-2xl bg-parchment text-slate-900 p-6 border-t-4 border-emeraldDeep shadow-xl">
+            <span class="font-mono text-xs font-bold text-emeraldDeep">BÀI HỌC 03</span>
+            <h4 class="font-serif text-lg font-bold mt-1 mb-2">Phát triển Bền vững</h4>
+            <p class="text-xs sm:text-sm leading-relaxed text-slate-700">Cần kết hợp năng lực cạnh tranh của doanh nghiệp với tính minh bạch trong quản lý, cơ chế giám sát xung đột lợi ích và sự bình đẳng trước pháp luật.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phần 2: Góc Phán Quyết Tương Tác -->
+      <div class="rounded-3xl bg-obsidian border border-slate-700 p-6 sm:p-8">
+        <span class="font-mono text-xs text-brass uppercase">GÓC PHÁN QUYẾT TƯƠNG TÁC // POLICY POLL</span>
+        <h3 class="font-serif text-2xl font-bold text-white mt-1 mb-4">
+          Nếu ở vị trí hoạch định chính sách của Hàn Quốc năm 2022, bạn sẽ ưu tiên lựa chọn nào?
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <button id="pollBtnA" onclick="castVote('A')" class="relative text-left p-5 rounded-2xl bg-steel border border-slate-600 hover:border-emerald-400 transition">
+            <div class="font-mono text-xs text-emerald-400 font-bold mb-1">PHƯƠNG ÁN A // ƯU TIÊN PHỤC HỒI KINH TẾ</div>
+            <p class="text-sm text-slate-200">Ân xá đặc biệt để gỡ bỏ rào cản quản trị, tạo điều kiện cho Samsung đẩy mạnh đầu tư công nghệ và tạo việc làm.</p>
+            <div id="stampA" class="hidden absolute top-3 right-3 px-2.5 py-1 border-2 border-crimson text-crimson font-mono text-xs font-bold rounded stamp-effect">ĐÃ CHỌN</div>
+          </button>
+
+          <button id="pollBtnB" onclick="castVote('B')" class="relative text-left p-5 rounded-2xl bg-steel border border-slate-600 hover:border-rose-400 transition">
+            <div class="font-mono text-xs text-rose-400 font-bold mb-1">PHƯƠNG ÁN B // BẢO VỆ TÍNH NGHIÊM MINH PHÁP LUẬT</div>
+            <p class="text-sm text-slate-200">Giữ nguyên các hạn chế pháp lý sau mãn hạn tù để bảo đảm bình đẳng trước pháp luật và tránh tiền lệ "quá lớn để bị xử lý".</p>
+            <div id="stampB" class="hidden absolute top-3 right-3 px-2.5 py-1 border-2 border-crimson text-crimson font-mono text-xs font-bold rounded stamp-effect">ĐÃ CHỌN</div>
+          </button>
+        </div>
+
+        <div id="pollResultNote" class="hidden mt-5 p-4 rounded-xl bg-steel/80 border border-brass/40 text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <!-- Render bằng JS -->
+        </div>
+      </div>
+
+      <!-- Chân trang: Kho Lưu Trữ 7 Tài Liệu Tham Khảo -->
+      <footer class="pt-4 border-t border-slate-800">
+        <button onclick="toggleReferences()" class="w-full px-5 py-4 rounded-2xl bg-steel hover:bg-slate-800 border border-slate-700 flex items-center justify-between font-mono text-xs text-brass transition">
+          <span>📚 KHO LƯU TRỮ TÀI LIỆU THAM KHẢO (7 NGUỒN HỌC THUẬT &amp; BÁO CHÍ)</span>
+          <span id="refArrow">▼ MỞ RỘNG</span>
+        </button>
+
+        <div id="refList" class="hidden mt-3 p-6 rounded-2xl bg-obsidian border border-slate-800 space-y-2.5 text-xs text-slate-300 font-mono">
+          <p>[1] Yonhap News Agency (18/01/2021) – "Samsung heir Lee jailed again, after getting 2 1/2 year prison sentence for bribery" – <a href="https://en.yna.co.kr/view/AEN20210118005652315" target="_blank" class="text-brass underline">en.yna.co.kr</a></p>
+          <p>[2] Yonhap News Agency (12/08/2022) – "Samsung heir Lee granted special presidential pardon" – <a href="https://en.yna.co.kr/view/AEN20220812001252315" target="_blank" class="text-brass underline">en.yna.co.kr</a></p>
+          <p>[3] Reuters (12/08/2022) – "S.Korea's Yoon pardons Samsung's Jay Y. Lee to counter 'economic crisis'" – <a href="https://www.investing.com/news/stock-market-news/skorea-yoon-pardons-samsung-leader-jay-y-lee-2870813" target="_blank" class="text-brass underline">investing.com</a></p>
+          <p>[4] The Korea Herald (12/08/2022) – "South Korea pardons chaebol chiefs to help COVID-19 recovery" – <a href="https://m.koreaherald.com/article/2933744" target="_blank" class="text-brass underline">koreaherald.com</a></p>
+          <p>[5] Yonhap News Agency (12/08/2022) – "Samsung's Lee expected to solidify leadership, step up biz activities after receiving pardon" – <a href="https://en.yna.co.kr/view/AEN20220812006000320" target="_blank" class="text-brass underline">en.yna.co.kr</a></p>
+          <p>[6] V. I. Lenin (1916) – <em>Imperialism, the Highest Stage of Capitalism, Chapter I: Concentration of Production and Monopolies</em> – <a href="https://www.marxists.org/archive/lenin/works/1916/imp-hsc/ch01.htm" target="_blank" class="text-brass underline">marxists.org</a></p>
+          <p>[7] Tài liệu học tập môn Kinh tế chính trị Mác – Lênin – <em>Chương 4: Cạnh tranh và độc quyền trong nền kinh tế thị trường</em>.</p>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       JAVASCRIPT: WEB AUDIO API (SFX + BGM) & LOGIC TƯƠNG TÁC
+       ===================================================================== -->
+  <script>
+    /* =====================================================================
+       1. HỆ THỐNG ÂM THANH VẬT LÝ (SFX) & NHẠC NỀN LO-FI (BGM) WEB AUDIO API
+       ===================================================================== */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    // Tạo tiếng ồn trắng ngắn (dùng cho tiếng giấy lật, trải thảm, ngăn kéo và trống Lo-fi)
+    function createNoiseBuffer(ctxOrDuration, maybeDuration) {
+      const ctx = (ctxOrDuration && typeof ctxOrDuration.createBuffer === 'function') ? ctxOrDuration : getAudioContext();
+      const duration = typeof ctxOrDuration === 'number' ? ctxOrDuration : (maybeDuration || 0.1);
+      if (!ctx) return null;
+      const sampleRate = ctx.sampleRate;
+      const length = Math.max(1, Math.floor(sampleRate * duration));
+      const buffer = ctx.createBuffer(1, length, sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < length; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      return buffer;
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const icon = document.getElementById('soundIcon');
+      const label = document.getElementById('soundLabel');
+      if (soundEnabled) {
+        icon.textContent = '🔊';
+        label.textContent = 'SFX: BẬT';
+        playPaperFlip();
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'SFX: TẮT';
+      }
+    }
+
+    // Các hiệu ứng âm thanh vật lý (SFX)
+    function playPaperFlip() {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const noise = ctx.createBufferSource();
+      noise.buffer = createNoiseBuffer(ctx, 0.14);
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(1600, now);
+      filter.frequency.exponentialRampToValueAtTime(650, now + 0.14);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start(now);
+    }
+
+    function playSlideWhoosh() {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const noise = ctx.createBufferSource();
+      noise.buffer = createNoiseBuffer(ctx, 0.22);
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(400, now);
+      filter.frequency.exponentialRampToValueAtTime(1400, now + 0.22);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start(now);
+    }
+
+    function playDrawerSlide() {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(110, now);
+      osc.frequency.linearRampToValueAtTime(165, now + 0.25);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.27);
+    }
+
+    function playMetalClink() {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [880, 1320].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(i === 0 ? 0.14 : 0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.36);
+      });
+    }
+
+    function playSwitchClick() {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(320, now);
+      osc.frequency.exponentialRampToValueAtTime(95, now + 0.06);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.07);
+    }
+
+    function playStampThud() {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(150, now);
+      osc.frequency.exponentialRampToValueAtTime(42, now + 0.18);
+      gain.gain.setValueAtTime(0.28, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.21);
+    }
+
+    /* ---------------------------------------------------------------------
+       1B. TRÌNH TỔNG HỢP NHẠC NỀN LO-FI / CINEMATIC DOWNTEMPO (80 BPM, Am)
+       --------------------------------------------------------------------- */
+    let bgmPlaying = false;
+    let bgmMasterGain = null;
+    let bgmTimerId = null;
+    let bgmStep = 0;
+    let bgmVolume = 0.18;
+
+    const bgmChords = [
+      { bass: 110.00, notes: [220.00, 261.63, 329.63, 392.00, 493.88] }, // Am9
+      { bass: 87.31,  notes: [174.61, 220.00, 261.63, 329.63, 392.00] }, // Fmaj9
+      { bass: 73.42,  notes: [146.83, 174.61, 220.00, 261.63, 329.63] }, // Dm9
+      { bass: 82.41,  notes: [164.81, 207.65, 293.66, 349.23, 392.00] }  // E7#9
+    ];
+
+    const bgmMelodyPattern = [
+      659.25, 0, 0, 587.33, 523.25, 0, 493.88, 0, 440.00, 0, 0, 392.00, 440.00, 0, 0, 0,
+      523.25, 0, 0, 493.88, 440.00, 0, 392.00, 0, 329.63, 0, 0, 0, 392.00, 0, 440.00, 0,
+      587.33, 0, 0, 523.25, 493.88, 0, 440.00, 0, 392.00, 0, 349.23, 0, 329.63, 0, 0, 0,
+      493.88, 0, 415.30, 0, 440.00, 0, 523.25, 0, 493.88, 0, 0, 0, 0, 0, 0, 0
+    ];
+
+    function toggleBgm() {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      bgmPlaying = !bgmPlaying;
+      const btn = document.getElementById('bgmToggleBtn');
+      const icon = document.getElementById('bgmIcon');
+      const label = document.getElementById('bgmLabel');
+
+      if (bgmPlaying) {
+        if (!bgmMasterGain) {
+          bgmMasterGain = ctx.createGain();
+          bgmMasterGain.gain.setValueAtTime(bgmVolume, ctx.currentTime);
+          bgmMasterGain.connect(ctx.destination);
+        } else {
+          bgmMasterGain.gain.cancelScheduledValues(ctx.currentTime);
+          bgmMasterGain.gain.setTargetAtTime(bgmVolume, ctx.currentTime, 0.08);
+        }
+
+        icon.textContent = '⏸️';
+        label.textContent = 'Nhạc nền: PHÁT';
+        btn.classList.add('text-emerald-400');
+        btn.classList.remove('text-brass');
+
+        bgmStep = 0;
+        playBgmStep();
+        bgmTimerId = setInterval(playBgmStep, 187.5);
+      } else {
+        if (bgmTimerId) {
+          clearInterval(bgmTimerId);
+          bgmTimerId = null;
+        }
+        if (bgmMasterGain) {
+          bgmMasterGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.12);
+        }
+        icon.textContent = '🎵';
+        label.textContent = 'Nhạc nền: TẮT';
+        btn.classList.remove('text-emerald-400');
+        btn.classList.add('text-brass');
+      }
+    }
+
+    function updateBgmVolume(val) {
+      bgmVolume = parseFloat(val);
+      if (audioCtx && bgmMasterGain && bgmPlaying) {
+        bgmMasterGain.gain.setTargetAtTime(bgmVolume, audioCtx.currentTime, 0.05);
+      }
+    }
+
+    function playBgmStep() {
+      if (!bgmPlaying || !audioCtx || !bgmMasterGain) return;
+      const now = audioCtx.currentTime;
+      const stepInBar = bgmStep % 16;
+      const barIndex = Math.floor((bgmStep % 64) / 16);
+      const chord = bgmChords[barIndex];
+
+      if (stepInBar === 0) {
+        chord.notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          const gain = audioCtx.createGain();
+
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.detune.setValueAtTime(idx % 2 === 0 ? -4 : 4, now);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(950, now);
+          filter.frequency.linearRampToValueAtTime(620, now + 2.8);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.032, now + 0.35);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 2.95);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(bgmMasterGain);
+
+          osc.start(now);
+          osc.stop(now + 3.0);
+        });
+
+        const subOsc = audioCtx.createOscillator();
+        const subGain = audioCtx.createGain();
+        subOsc.type = 'sine';
+        subOsc.frequency.setValueAtTime(chord.bass, now);
+
+        subGain.gain.setValueAtTime(0.0001, now);
+        subGain.gain.linearRampToValueAtTime(0.11, now + 0.08);
+        subGain.gain.exponentialRampToValueAtTime(0.001, now + 2.4);
+
+        subOsc.connect(subGain);
+        subGain.connect(bgmMasterGain);
+        subOsc.start(now);
+        subOsc.stop(now + 2.5);
+      }
+
+      const melFreq = bgmMelodyPattern[bgmStep % 64];
+      if (melFreq > 0) {
+        const epOsc = audioCtx.createOscillator();
+        const epOver = audioCtx.createOscillator();
+        const epFilter = audioCtx.createBiquadFilter();
+        const epGain = audioCtx.createGain();
+
+        epOsc.type = 'sine';
+        epOsc.frequency.setValueAtTime(melFreq, now);
+        epOver.type = 'triangle';
+        epOver.frequency.setValueAtTime(melFreq * 2, now);
+
+        const overGain = audioCtx.createGain();
+        overGain.gain.setValueAtTime(0.12, now);
+
+        epFilter.type = 'lowpass';
+        epFilter.frequency.setValueAtTime(1400, now);
+        epFilter.frequency.exponentialRampToValueAtTime(480, now + 0.65);
+
+        epGain.gain.setValueAtTime(0.0001, now);
+        epGain.gain.linearRampToValueAtTime(0.055, now + 0.025);
+        epGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.72);
+
+        epOsc.connect(epFilter);
+        epOver.connect(overGain);
+        overGain.connect(epFilter);
+        epFilter.connect(epGain);
+        epGain.connect(bgmMasterGain);
+
+        epOsc.start(now);
+        epOver.start(now);
+        epOsc.stop(now + 0.75);
+        epOver.stop(now + 0.75);
+      }
+
+      if (stepInBar === 0 || stepInBar === 10) {
+        const kickOsc = audioCtx.createOscillator();
+        const kickGain = audioCtx.createGain();
+        kickOsc.type = 'sine';
+        kickOsc.frequency.setValueAtTime(105, now);
+        kickOsc.frequency.exponentialRampToValueAtTime(38, now + 0.14);
+
+        kickGain.gain.setValueAtTime(0.13, now);
+        kickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+        kickOsc.connect(kickGain);
+        kickGain.connect(bgmMasterGain);
+        kickOsc.start(now);
+        kickOsc.stop(now + 0.23);
+      }
+
+      if (stepInBar === 4 || stepInBar === 12) {
+        const snareNoise = audioCtx.createBufferSource();
+        snareNoise.buffer = createNoiseBuffer(audioCtx, 0.11);
+        const snareFilter = audioCtx.createBiquadFilter();
+        snareFilter.type = 'bandpass';
+        snareFilter.frequency.setValueAtTime(1150, now);
+
+        const snareGain = audioCtx.createGain();
+        snareGain.gain.setValueAtTime(0.045, now);
+        snareGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+
+        snareNoise.connect(snareFilter);
+        snareFilter.connect(snareGain);
+        snareGain.connect(bgmMasterGain);
+        snareNoise.start(now);
+      }
+
+      if (stepInBar % 2 === 0) {
+        const hatNoise = audioCtx.createBufferSource();
+        hatNoise.buffer = createNoiseBuffer(audioCtx, 0.035);
+        const hatFilter = audioCtx.createBiquadFilter();
+        hatFilter.type = 'highpass';
+        hatFilter.frequency.setValueAtTime(5200, now);
+
+        const hatGain = audioCtx.createGain();
+        const accent = stepInBar % 4 === 2 ? 0.016 : 0.008;
+        hatGain.gain.setValueAtTime(accent, now);
+        hatGain.gain.exponentialRampToValueAtTime(0.0005, now + 0.03);
+
+        hatNoise.connect(hatFilter);
+        hatFilter.connect(hatGain);
+        hatGain.connect(bgmMasterGain);
+        hatNoise.start(now);
+      }
+
+      bgmStep++;
+    }
+
+    /* =====================================================================
+       2. LOGIC MỤC 1: LẬT THẺ BÀI NHÂN VẬT
+       ===================================================================== */
+    function flipCard(wrapper) {
+      playPaperFlip();
+      const inner = wrapper.querySelector('.card-inner');
+      inner.classList.toggle('rotate-y-180');
+    }
+
+    /* =====================================================================
+       3. LOGIC MỤC 2: TIMELINE TRẢI THẢM & DẢI POP-UP
+       ===================================================================== */
+    const timelineEvents = [
+      {
+        date: 'NĂM 2014',
+        title: 'Chuyển giao quyền điều hành thực tế tại Samsung',
+        summary: 'Chủ tịch Lee Kun-hee lâm bệnh nặng; Lee Jae-yong bắt đầu giữ vai trò điều hành chủ chốt tại tập đoàn.',
+        detail: 'Sau biến cố sức khỏe của Chủ tịch Lee Kun-hee năm 2014, bài toán chuyển giao quyền kiểm soát toàn bộ hệ sinh thái chaebol Samsung cho thế hệ thứ ba (Lee Jae-yong) trở nên cấp bách, mở đầu cho quá trình tái cấu trúc và sáp nhập các công ty thành viên.',
+        people: ['Lee Jae-yong (Phó Chủ tịch Samsung Electronics)', 'Lee Kun-hee (Chủ tịch Samsung)']
+      },
+      {
+        date: 'NĂM 2015',
+        title: 'Thương vụ sáp nhập Samsung C&T – Cheil Industries & Các khoản tài trợ',
+        summary: 'Thương vụ sáp nhập củng cố quyền kiểm soát của Lee được thông qua với phiếu thuận của Quỹ Hưu trí Quốc gia (NPS).',
+        detail: 'Trong cùng giai đoạn sáp nhập năm 2015, Samsung cung cấp các khoản hỗ trợ tài chính liên quan đến Choi Soon-sil (tài trợ huấn luyện cưỡi ngựa cho con gái Choi và một số tổ chức liên quan). Cơ quan công tố xác định đây là nỗ lực tìm kiếm sự ủng hộ chính trị cho thương vụ sáp nhập và chuyển giao quyền lực.',
+        people: ['Lee Jae-yong', 'Choi Soon-sil', 'Park Geun-hye (Tổng thống Hàn Quốc)']
+      },
+      {
+        date: 'CUỐI NĂM 2016',
+        title: 'Bê bối Choi Soon-sil bùng phát & Luận tội Tổng thống',
+        summary: 'Vụ bê bối tác động chính trường bị phanh phui; Quốc hội Hàn Quốc luận tội Tổng thống Park Geun-hye tháng 12/2016.',
+        detail: 'Dư luận Hàn Quốc phản ứng mạnh khi phát hiện Choi Soon-sil – người không giữ chức vụ nhà nước – tiếp cận tài liệu mật và tác động đến Tổng thống. Cuộc điều tra mở rộng sang mối quan hệ tài chính giữa Samsung với Choi và Tổng thống Park.',
+        people: ['Park Geun-hye', 'Choi Soon-sil']
+      },
+      {
+        date: '17/02/2017 & 25/08/2017',
+        title: 'Bắt giữ và Phiên tòa Sơ thẩm tuyên phạt 5 năm tù',
+        summary: 'Lee Jae-yong bị bắt tháng 2/2017 và bị tòa sơ thẩm tuyên phạt 5 năm tù giam vào tháng 8/2017.',
+        detail: 'Ngày 17/2/2017, Lee Jae-yong bị bắt giữ phục vụ điều tra. Tại phiên xét xử sơ thẩm ngày 25/8/2017, tòa án kết tội và tuyên phạt ông 5 năm tù giam.',
+        people: ['Lee Jae-yong (Phó Chủ tịch Samsung Electronics)']
+      },
+      {
+        date: 'THÁNG 02/2018 & 08/2019',
+        title: 'Án treo Phúc thẩm và Phán quyết Xét xử lại của Tòa Tối cao',
+        summary: 'Tòa phúc thẩm giảm án xuống 2 năm 6 tháng tù treo (2/2018), nhưng Tòa Tối cao yêu cầu xét xử lại (8/2019).',
+        detail: 'Sau 1 năm bị giam giữ, Lee được trả tự do tháng 2/2018 nhờ án treo. Tuy nhiên, tháng 8/2019, Tòa án Tối cao Hàn Quốc hủy một phần phán quyết phúc thẩm và chuyển hồ sơ xét xử lại.',
+        people: ['Lee Jae-yong']
+      },
+      {
+        date: '18/01/2021',
+        title: 'Phiên tòa Xét xử lại tuyên án 2 năm 6 tháng tù giam',
+        summary: 'Tòa xét xử lại kết luận Lee phạm tội đưa hối lộ, tuyên 2 năm 6 tháng tù giam và bắt ngay tại tòa.',
+        detail: 'Theo Yonhap, tòa nhận định Lee đã đưa hối lộ cho cựu Tổng thống Park và Choi Soon-sil nhằm tìm kiếm sự hỗ trợ không phù hợp cho quá trình chuyển giao quyền kiểm soát quản lý tại Samsung. (Trọng tâm bản án là hành vi đưa hối lộ, tách bạch với các cáo buộc điều tra chưa kết luận).',
+        people: ['Lee Jae-yong', 'Park Geun-hye', 'Choi Soon-sil']
+      },
+      {
+        date: '13/08/2021',
+        title: 'Tạm tha nhân dịp Ngày Giải phóng Hàn Quốc',
+        summary: 'Lee Jae-yong được tạm tha nhưng vẫn chịu các hạn chế pháp lý đối với hoạt động điều hành kinh doanh.',
+        detail: 'Việc tạm tha giúp Lee rời trại giam sớm hơn thời hạn, song không xóa bỏ bản án và ông vẫn bị ràng buộc bởi các quy định hạn chế việc làm/điều hành doanh nghiệp sau mãn hạn tù.',
+        people: ['Lee Jae-yong']
+      },
+      {
+        date: '12/08/2022 & 27/10/2022',
+        title: 'Ân xá Đặc biệt & Chính thức làm Chủ tịch Samsung Electronics',
+        summary: 'Tổng thống Yoon Suk-yeol ký lệnh ân xá (hiệu lực 15/8/2022); Lee nhậm chức Chủ tịch Samsung Electronics tháng 10/2022.',
+        detail: 'Thời hạn tù của Lee thực tế đã kết thúc vào cuối tháng 7/2022; do đó ý nghĩa cốt lõi của quyết định ân xá ngày 12/8/2022 (cùng đợt với Chủ tịch Lotte Shin Dong-bin) là gỡ bỏ các hạn chế pháp lý còn lại đối với hoạt động kinh doanh. Ngày 27/10/2022, ông chính thức trở thành Chủ tịch Samsung Electronics.',
+        people: ['Lee Jae-yong (Chủ tịch Samsung Electronics)', 'Yoon Suk-yeol (Tổng thống Hàn Quốc)', 'Shin Dong-bin (Chủ tịch Lotte)']
+      }
+    ];
+
+    function renderTimeline() {
+      const container = document.getElementById('timelineContainer');
+      container.innerHTML = timelineEvents.map((ev, idx) => `
+        <div class="carpet-item relative pl-6 sm:pl-8" style="transition-delay: ${idx * 90}ms">
+          <span class="absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-obsidian border-2 border-brass"></span>
+          <button onclick="openTimelineModal(${idx})" class="w-full text-left p-5 rounded-2xl bg-steel/90 hover:bg-steel border border-slate-700 hover:border-brass transition group shadow-lg">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <span class="font-mono text-xs font-bold text-brass">${ev.date}</span>
+              <span class="font-mono text-[11px] text-slate-400 group-hover:text-brass">Bấm xem dải chi tiết →</span>
+            </div>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-white">${ev.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5">${ev.summary}</p>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function unrollTimeline() {
+      playSlideWhoosh();
+      const items = document.querySelectorAll('.carpet-item');
+      items.forEach(item => item.classList.remove('revealed'));
+      setTimeout(() => {
+        items.forEach(item => item.classList.add('revealed'));
+      }, 60);
+    }
+
+    function openTimelineModal(idx) {
+      playSlideWhoosh();
+      const ev = timelineEvents[idx];
+      const modal = document.getElementById('timelineModal');
+      const content = document.getElementById('ribbonContent');
+
+      content.innerHTML = `
+        <div class="ribbon-animate p-4 rounded-2xl bg-brass text-obsidian font-mono shadow-xl" style="animation-delay: 0ms">
+          <div class="text-[11px] font-bold uppercase opacity-80">DẢI 01 // MỐC THỜI GIAN &amp; SỰ KIỆN</div>
+          <div class="text-base sm:text-lg font-bold mt-0.5">${ev.date} — ${ev.title}</div>
+        </div>
+        <div class="ribbon-animate p-5 rounded-2xl bg-parchment text-slate-900 shadow-xl" style="animation-delay: 110ms">
+          <div class="font-mono text-[11px] font-bold text-crimson uppercase mb-1">DẢI 02 // DIỄN BIẾN CHI TIẾT HỒ SƠ</div>
+          <p class="text-sm leading-relaxed">${ev.detail}</p>
+        </div>
+        <div class="ribbon-animate p-4 rounded-2xl bg-steel border border-slate-600 text-slate-200 shadow-xl" style="animation-delay: 220ms">
+          <div class="font-mono text-[11px] font-bold text-brass uppercase mb-2">DẢI 03 // NHÂN VẬT LIÊN QUAN</div>
+          <div class="flex flex-wrap gap-2">
+            ${ev.people.map(p => `<span class="px-3 py-1 rounded-lg bg-obsidian border border-slate-700 font-mono text-xs text-slate-200">👤 ${p}</span>`).join('')}
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTimelineModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      const modal = document.getElementById('timelineModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeTimelineModal();
+    });
+
+    /* =====================================================================
+       4. LOGIC MỤC 3: TỦ HỒ SƠ 3 NGĂN ĐỘC QUYỀN
+       ===================================================================== */
+    let activeDrawer = null;
+
+    function toggleDrawer(num) {
+      playDrawerSlide();
+      for (let i = 1; i <= 3; i++) {
+        const box = document.getElementById(`drawer-${i}`);
+        const body = document.getElementById(`drawer-body-${i}`);
+        if (i === num && activeDrawer !== num) {
+          box.classList.add('drawer-open');
+          body.classList.remove('hidden');
+        } else {
+          box.classList.remove('drawer-open');
+          body.classList.add('hidden');
+        }
+      }
+      activeDrawer = (activeDrawer === num) ? null : num;
+    }
+
+    /* =====================================================================
+       5. LOGIC MỤC 4: BÀN CÂN CÔNG LÝ & KINH TẾ
+       ===================================================================== */
+    const weightsData = [
+      {
+        id: 'L1', side: 'left', weight: 4, placed: false,
+        title: 'Bối cảnh Kinh tế & Ngành Chip 2022',
+        short: 'Lạm phát, đồng won yếu, đứt gãy chuỗi cung ứng',
+        detail: 'Năm 2022, kinh tế Hàn Quốc đối mặt sức ép từ lạm phát cao, đồng won suy yếu, lãi suất tăng và xung đột Nga – Ukraine. Khi chu kỳ ngành bán dẫn đi xuống và cạnh tranh công nghệ quốc tế gay gắt, Chính phủ có động lực khuyến khích doanh nghiệp đầu tàu duy trì đầu tư dài hạn.'
+      },
+      {
+        id: 'L2', side: 'left', weight: 5, placed: false,
+        title: 'Vai trò & Gói đầu tư 5 năm của Samsung',
+        short: 'Đầu tư lớn vào bán dẫn, sinh dược, tạo việc làm',
+        detail: 'Tháng 5/2022, Samsung công bố kế hoạch đầu tư 5 năm quy mô lớn vào bán dẫn và sinh dược. Chính phủ kỳ vọng việc gỡ bỏ hạn chế pháp lý sẽ giúp Lee Jae-yong trực tiếp ra quyết định chiến lược. (Lưu ý khách quan: Đây là kỳ vọng chính sách tại thời điểm ân xá, chưa phải bằng chứng định lượng chắc chắn về số việc làm tạo ra).'
+      },
+      {
+        id: 'L3', side: 'left', weight: 3, placed: false,
+        title: 'Định hướng Chính phủ Yoon & Ân xá mở rộng',
+        short: 'Thúc đẩy khu vực tư nhân (gồm cả Chủ tịch Lotte)',
+        detail: 'Tổng thống Yoon Suk-yeol và Bộ Tư pháp lập luận việc ân xá (cho Lee Jae-yong, Chủ tịch Lotte Shin Dong-bin và một số doanh nhân khác) nhằm phục hồi kinh tế quốc gia. Hơn nữa, Lee đã chấp hành phần lớn án phạt và được tạm tha trước đó.'
+      },
+      {
+        id: 'R1', side: 'right', weight: 4, placed: false,
+        title: 'Nguy cơ Bất bình đẳng trước Pháp luật',
+        short: 'Lãnh đạo chaebol được khoan hồng hơn dân thường?',
+        detail: 'Ý kiến phản đối lo ngại quyết định ân xá tạo cảm giác người đứng đầu các tập đoàn lớn nhận được sự đối xử đặc biệt khi phạm tội kinh tế, làm suy giảm niềm tin của xã hội vào nguyên tắc mọi công dân đều bình đẳng trước pháp luật.'
+      },
+      {
+        id: 'R2', side: 'right', weight: 3, placed: false,
+        title: 'Suy giảm Tính Răn đe Pháp lý',
+        short: 'Dùng lý do kinh tế để giảm nhẹ tội hối lộ',
+        detail: 'Việc sử dụng mục tiêu tăng trưởng kinh tế làm căn cứ ân xá lãnh đạo doanh nghiệp phạm tội hối lộ có thể làm suy yếu thông điệp về trách nhiệm pháp lý và tính nghiêm minh của luật pháp.'
+      },
+      {
+        id: 'R3', side: 'right', weight: 3, placed: false,
+        title: 'Tâm lý "Quá lớn để bị xử lý"',
+        short: 'Rủi ro tập trung quyền lực kinh tế quá mức',
+        detail: 'Nếu doanh nghiệp lớn đến mức Nhà nước cho rằng không thể để hoạt động của họ bị ảnh hưởng bởi trách nhiệm pháp lý của lãnh đạo, xã hội sẽ hình thành tiền lệ "quá lớn để bị xử lý" (Too Big to Jail).'
+      }
+    ];
+
+    function renderWeightsTrays() {
+      const leftTray = document.getElementById('leftWeightsTray');
+      const rightTray = document.getElementById('rightWeightsTray');
+
+      leftTray.innerHTML = weightsData.filter(w => w.side === 'left').map(w => `
+        <button onclick="toggleWeight('${w.id}')" class="w-full text-left p-3.5 rounded-xl border transition flex items-center justify-between gap-2 ${w.placed ? 'bg-emeraldDeep/40 border-emerald-400 text-white' : 'bg-obsidian border-slate-700 hover:border-emerald-400 text-slate-200'}">
+          <div>
+            <div class="font-bold text-xs sm:text-sm">${w.title}</div>
+            <div class="text-[11px] text-slate-400">${w.short}</div>
+          </div>
+          <span class="font-mono text-xs px-2 py-1 rounded ${w.placed ? 'bg-emerald-400 text-obsidian font-bold' : 'bg-slate-800 text-emerald-400'}">
+            ${w.placed ? '✓ Trên cân' : '+ Đặt cân'}
+          </span>
+        </button>
+      `).join('');
+
+      rightTray.innerHTML = weightsData.filter(w => w.side === 'right').map(w => `
+        <button onclick="toggleWeight('${w.id}')" class="w-full text-left p-3.5 rounded-xl border transition flex items-center justify-between gap-2 ${w.placed ? 'bg-crimson/35 border-rose-400 text-white' : 'bg-obsidian border-slate-700 hover:border-rose-400 text-slate-200'}">
+          <div>
+            <div class="font-bold text-xs sm:text-sm">${w.title}</div>
+            <div class="text-[11px] text-slate-400">${w.short}</div>
+          </div>
+          <span class="font-mono text-xs px-2 py-1 rounded ${w.placed ? 'bg-rose-400 text-obsidian font-bold' : 'bg-slate-800 text-rose-400'}">
+            ${w.placed ? '✓ Trên cân' : '+ Đặt cân'}
+          </span>
+        </button>
+      `).join('');
+    }
+
+    function updateScalePhysics(selectedWeight) {
+      const leftTotal = weightsData.filter(w => w.side === 'left' && w.placed).reduce((s, w) => s + w.weight, 0);
+      const rightTotal = weightsData.filter(w => w.side === 'right' && w.placed).reduce((s, w) => s + w.weight, 0);
+
+      document.getElementById('leftWeightScore').textContent = `${leftTotal} đv`;
+      document.getElementById('rightWeightScore').textContent = `${rightTotal} đv`;
+
+      // Góc nghiêng đòn cân: nghiêng trái là góc âm, nghiêng phải là góc dương
+      const diff = rightTotal - leftTotal;
+      const angle = Math.max(-16, Math.min(16, diff * 2.2));
+      document.getElementById('scaleBeam').style.transform = `rotate(${angle}deg)`;
+
+      const statusEl = document.getElementById('scaleStatusText');
+      if (leftTotal === 0 && rightTotal === 0) {
+        statusEl.textContent = 'Bấm vào các quả cân hai bên để đặt lên đĩa cân.';
+      } else if (leftTotal > rightTotal) {
+        statusEl.innerHTML = '<span class="text-emerald-400 font-bold">Cán cân nghiêng về KINH TẾ:</span> Chính phủ Hàn Quốc ưu tiên kỳ vọng đầu tư công nghệ &amp; phục hồi tăng trưởng, chấp nhận đánh đổi về dư luận pháp lý.';
+      } else if (rightTotal > leftTotal) {
+        statusEl.innerHTML = '<span class="text-rose-400 font-bold">Cán cân nghiêng về PHÁP LUẬT:</span> Áp lực bảo vệ tính bình đẳng trước pháp luật và răn đe sai phạm chaebol chiếm ưu thế.';
+      } else {
+        statusEl.innerHTML = '<span class="text-brass font-bold">Trạng thái giằng co:</span> Hai mục tiêu phát triển kinh tế và công bằng pháp lý đang cân bằng.';
+      }
+
+      if (selectedWeight) {
+        document.getElementById('weightDetailTitle').textContent = selectedWeight.title;
+        document.getElementById('weightDetailDesc').textContent = selectedWeight.detail;
+      }
+      renderWeightsTrays();
+    }
+
+    function toggleWeight(id) {
+      playMetalClink();
+      const item = weightsData.find(w => w.id === id);
+      if (item) {
+        item.placed = !item.placed;
+        updateScalePhysics(item);
+      }
+    }
+
+    function placeAllWeights() {
+      playMetalClink();
+      weightsData.forEach(w => w.placed = true);
+      updateScalePhysics(weightsData[1]);
+    }
+
+    function resetScale() {
+      playSwitchClick();
+      weightsData.forEach(w => w.placed = false);
+      updateScalePhysics(null);
+      document.getElementById('weightDetailTitle').textContent = 'Chọn một quả cân bất kỳ để đọc phân tích chi tiết';
+      document.getElementById('weightDetailDesc').textContent = 'Quyết định ân xá ngày 12/8/2022 phản ánh sự lựa chọn chính sách có tính đánh đổi: Chính phủ đặt kỳ vọng vào đầu tư công nghệ và phục hồi kinh tế trong bối cảnh khủng hoảng 2022, trong khi một bộ phận xã hội lo ngại về tính bình đẳng trước pháp luật.';
+    }
+
+    /* =====================================================================
+       6. LOGIC MỤC 5: CỖ MÁY PHÂN TÍCH KINH TẾ CHÍNH TRỊ
+       ===================================================================== */
+    let capitalState = { accumulate: false, centralize: false };
+
+    function toggleCapitalLever(type) {
+      playSwitchClick();
+      capitalState[type] = !capitalState[type];
+
+      const gear = document.getElementById('gearCore');
+      const socialLabel = document.getElementById('socialCapitalLabel');
+      const feedback = document.getElementById('leverFeedback');
+
+      if (capitalState.accumulate || capitalState.centralize) {
+        gear.classList.add('spin-gear', 'scale-110', 'bg-brass/20');
+      } else {
+        gear.classList.remove('spin-gear', 'scale-110', 'bg-brass/20');
+      }
+
+      if (capitalState.accumulate && capitalState.centralize) {
+        socialLabel.textContent = 'Tăng lên (145%) + Tập trung cao';
+        feedback.textContent = 'Cả hai cơ chế hợp lực: Tái đầu tư giá trị thặng dư kết hợp sáp nhập (Samsung C&T – Cheil) tạo thành Chaebol khổng lồ.';
+      } else if (capitalState.accumulate) {
+        socialLabel.textContent = 'Tăng lên (135% - Tư bản hóa GTTD)';
+        feedback.textContent = 'Tích tụ tư bản: Tư bản cá biệt lớn lên từ lợi nhuận tái đầu tư, đồng thời làm tăng tổng tư bản xã hội.';
+      } else if (capitalState.centralize) {
+        socialLabel.textContent = 'Giữ nguyên (100% lúc hợp nhất)';
+        feedback.textContent = 'Tập trung tư bản: Hợp nhất các tư bản sẵn có thành một khối lớn hơn mà không làm tăng ngay tổng tư bản xã hội.';
+      } else {
+        socialLabel.textContent = 'Mức cơ sở (100%)';
+        feedback.textContent = 'Bấm 2 nút gạt phía trên để quan sát cơ chế tăng quy mô tư bản cá biệt.';
+      }
+    }
+
+    function selectMonopolyForm(form) {
+      playStampThud();
+      const box = document.getElementById('monopolyDetailBox');
+      const details = {
+        cartel: '<strong>Cartel (Các-ten):</strong> Liên minh độc quyền thỏa thuận về giá cả, sản lượng và phân chia thị trường nhưng các doanh nghiệp vẫn giữ độc lập về sản xuất và lưu thông.',
+        syndicate: '<strong>Syndicate (Xanh-đi-ca):</strong> Hình thức tổ chức độc quyền cao hơn Cartel, thống nhất một đầu mối mua nguyên liệu và bán sản phẩm để kiểm soát khâu tiêu thụ.',
+        trust: '<strong>Trust (Tơ-rớt):</strong> Các doanh nghiệp hợp nhất toàn diện thành một công ty thống nhất cả về sản xuất, tiêu thụ lẫn quản lý tài chính; các chủ tư bản trở thành cổ đông.',
+        concern: `<div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <strong class="text-crimson text-base">Concern (Công-xoóc-xi-om) — MÔ HÌNH TƯƠNG ĐỒNG VỚI CHAEBOL SAMSUNG</strong>
+          <span class="px-2.5 py-0.5 rounded bg-crimson text-white font-mono text-xs font-bold stamp-effect">ĐÃ ĐỊNH VỊ</span>
+        </div>
+        <p><strong>Phân tích thực tiễn:</strong> Samsung hoạt động như một tập đoàn đa ngành (điện tử, bán dẫn, xây dựng, sinh dược...) với sự kiểm soát chặt chẽ về sở hữu và tài chính. Tuy nhiên, cần lưu ý chính xác về mặt lý luận: thị trường bán dẫn toàn cầu phân hóa thành nhiều mảng (chip nhớ, gia công foundry, thiết kế chip) với nhiều đối thủ lớn, nên Samsung giữ <strong>vị thế thống lĩnh phân khúc</strong> chứ không độc quyền toàn bộ thị trường bán dẫn thế giới.</p>`
+      };
+      box.innerHTML = details[form];
+    }
+
+    function setStateMode(mode) {
+      playSwitchClick();
+      const btnSyn = document.getElementById('modeSynergyBtn');
+      const btnCon = document.getElementById('modeConflictBtn');
+      const pipe = document.getElementById('statePipeline');
+      const label = document.getElementById('pipelineLabel');
+      const desc = document.getElementById('pipelineDesc');
+      const text = document.getElementById('stateAnalysisText');
+
+      if (mode === 'synergy') {
+        btnSyn.className = 'px-3.5 py-2 rounded-lg font-mono text-xs font-bold bg-emeraldDeep text-white transition';
+        btnCon.className = 'px-3.5 py-2 rounded-lg font-mono text-xs text-slate-400 hover:text-white transition';
+        pipe.className = 'p-4 rounded-2xl bg-emeraldDeep/20 border-2 border-emerald-500 text-center transition-all';
+        label.className = 'font-mono text-xs font-bold text-emerald-400';
+        label.textContent = '⇄ LUỒNG CỘNG SINH PHÁT TRIỂN';
+        desc.textContent = 'Nhà nước hỗ trợ R&D, hạ tầng, thuế, ngoại giao kinh tế ↔ Tập đoàn thúc đẩy GDP, xuất khẩu và việc làm.';
+        text.innerHTML = `
+          <p><strong>1. Mặt tích cực (Cộng sinh kinh tế):</strong> Trong nền kinh tế hiện đại, Nhà nước cần các doanh nghiệp có năng lực công nghệ và sản xuất lớn để dẫn dắt tăng trưởng và cạnh tranh quốc tế; ngược lại tập đoàn hưởng lợi từ hạ tầng và chính sách hỗ trợ ngành.</p>
+          <p class="text-xs text-slate-400"><em>Lưu ý lý luận:</em> Chủ nghĩa tư bản độc quyền nhà nước là khung phân tích cấp độ hệ thống; không thể chỉ dựa vào một quyết định ân xá để kết luận toàn bộ bộ máy Nhà nước Hàn Quốc bị Samsung chi phối hoàn toàn.</p>
+        `;
+      } else {
+        btnCon.className = 'px-3.5 py-2 rounded-lg font-mono text-xs font-bold bg-crimson text-white transition';
+        btnSyn.className = 'px-3.5 py-2 rounded-lg font-mono text-xs text-slate-400 hover:text-white transition';
+        pipe.className = 'p-4 rounded-2xl bg-crimson/20 border-2 border-crimson text-center transition-all';
+        label.className = 'font-mono text-xs font-bold text-rose-400';
+        label.textContent = '⚠ XUNG ĐỘT LỢI ÍCH & RỦI RO CHÍNH SÁCH';
+        desc.textContent = 'Quyền lực kinh tế chuyển hóa thành vận động hành lang / hối lộ ↔ Đánh đổi nguyên tắc bình đẳng trước pháp luật.';
+        text.innerHTML = `
+          <p><strong>2. Mặt trái &amp; Mâu thuẫn pháp lý:</strong> Khi tập đoàn sở hữu nguồn lực kinh tế quá lớn, họ có khả năng tác động không cân xứng tới quyết định công (vụ hối lộ 2015–2016), làm méo mó cạnh tranh và gây bất lợi cho doanh nghiệp nhỏ.</p>
+          <p>Quyết định ân xá năm 2022 cho thấy sự đan xen giữa mục tiêu kinh tế và quyền lực tập đoàn: vấn đề cốt lõi nằm ở <strong>ranh giới giữa hỗ trợ doanh nghiệp phát triển và việc biến đóng góp kinh tế thành đặc quyền miễn trừ trách nhiệm pháp lý</strong>.</p>
+        `;
+      }
+    }
+
+    /* =====================================================================
+       7. LOGIC MỤC 6: MỞ NIÊM PHONG, PHÁN QUYẾT & TÀI LIỆU THAM KHẢO
+       ===================================================================== */
+    function unsealConclusion() {
+      playPaperFlip();
+      document.getElementById('conclusionSealedBox').classList.add('hidden');
+      const cards = document.getElementById('conclusionUnsealedCards');
+      cards.classList.remove('hidden');
+      cards.classList.add('grid');
+    }
+
+    function castVote(choice) {
+      playStampThud();
+      document.getElementById('stampA').classList.add('hidden');
+      document.getElementById('stampB').classList.add('hidden');
+      document.getElementById(`stamp${choice}`).classList.remove('hidden');
+
+      const note = document.getElementById('pollResultNote');
+      note.classList.remove('hidden');
+      if (choice === 'A') {
+        note.innerHTML = '<strong>Góc nhìn đối chiếu (Bạn chọn Phương án A):</strong> Đây cũng chính là lập luận chính thức của Chính phủ Tổng thống Yoon Suk-yeol vào tháng 8/2022 nhằm tận dụng năng lực đầu tư công nghệ của Samsung trong giai đoạn kinh tế khó khăn. Tuy nhiên, thách thức đi kèm là làm sao duy trì niềm tin của xã hội vào tính nghiêm minh của pháp luật.';
+      } else {
+        note.innerHTML = '<strong>Góc nhìn đối chiếu (Bạn chọn Phương án B):</strong> Lựa chọn này bảo vệ vững chắc nguyên tắc thượng tôn pháp luật và ngăn ngừa tâm lý <em>"quá lớn để bị xử lý"</em>. Ở chiều ngược lại, các nhà hoạch định chính sách phải đối mặt với áp lực duy trì sức cạnh tranh quốc tế cho ngành bán dẫn mũi nhọn của Hàn Quốc.';
+      }
+    }
+
+    function toggleReferences() {
+      playDrawerSlide();
+      const list = document.getElementById('refList');
+      const arrow = document.getElementById('refArrow');
+      list.classList.toggle('hidden');
+      arrow.textContent = list.classList.contains('hidden') ? '▼ MỞ RỘNG' : '▲ THU GỌN';
+    }
+
+    // Khởi tạo giao diện ban đầu khi tải trang
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTimeline();
+      renderWeightsTrays();
+      // Tự động mở nhẹ 2 mốc đầu của timeline để người dùng dễ thấy
+      setTimeout(() => {
+        const items = document.querySelectorAll('.carpet-item');
+        items.forEach(item => item.classList.add('revealed'));
+      }, 300);
+    });
+  </script>
+
+  <!-- Trợ lý chatbot kết nối với API của dự án -->
+  <button id="chatFab" type="button" aria-controls="chatPanel" aria-expanded="false" class="fixed bottom-5 right-5 z-[60] rounded-full bg-brass px-5 py-3.5 font-bold text-obsidian shadow-2xl transition hover:bg-amber-300 focus:outline-none focus:ring-2 focus:ring-white">
+    <span aria-hidden="true">💬</span> Hỏi Trợ lý KTCT
+  </button>
+
+  <section id="chatPanel" aria-label="Trợ lý Nghiên cứu Kinh tế Chính trị" class="hidden fixed bottom-24 right-4 z-[60] flex h-[min(70vh,620px)] w-[min(420px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-slate-700 bg-obsidian shadow-2xl">
+    <header class="flex items-center justify-between border-b border-slate-700 bg-steel px-4 py-3">
+      <div>
+        <h2 class="font-bold text-brass">Trợ lý Nghiên cứu KTCT</h2>
+        <p class="text-xs text-slate-400">Hỏi về hồ sơ Lee Jae-yong và Samsung</p>
+      </div>
+      <button id="chatClose" type="button" aria-label="Đóng khung chat" class="rounded-lg px-3 py-1 text-xl text-slate-300 hover:bg-slate-700">×</button>
+    </header>
+    <div id="chatMessages" aria-live="polite" class="flex-1 space-y-3 overflow-y-auto bg-obsidian p-4 text-sm text-slate-100">
+      <p class="max-w-[88%] rounded-2xl rounded-tl-sm border border-slate-700 bg-steel px-4 py-3 leading-relaxed">Xin chào! Mình có thể giúp bạn tìm hiểu vụ án, quyết định ân xá và các khái niệm kinh tế chính trị trong hồ sơ này.</p>
+    </div>
+    <div class="border-t border-slate-700 bg-steel p-3">
+      <div class="mb-2 flex gap-2 overflow-x-auto pb-1 text-xs">
+        <button type="button" class="chatPrompt shrink-0 rounded-full border border-slate-600 px-3 py-1.5 text-slate-200 hover:border-brass" data-prompt="Tóm tắt vụ án Lee Jae-yong và quyết định ân xá năm 2022.">Tóm tắt vụ án</button>
+        <button type="button" class="chatPrompt shrink-0 rounded-full border border-slate-600 px-3 py-1.5 text-slate-200 hover:border-brass" data-prompt="Phân biệt tích tụ tư bản và tập trung tư bản, liên hệ với Samsung.">Tích tụ và tập trung tư bản</button>
+      </div>
+      <form id="chatForm" class="flex items-end gap-2">
+        <textarea id="chatInput" rows="1" maxlength="4000" placeholder="Nhập câu hỏi của bạn…" class="max-h-28 min-h-10 flex-1 resize-y rounded-xl border border-slate-600 bg-obsidian px-3 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-brass focus:outline-none"></textarea>
+        <button id="chatSend" type="submit" class="rounded-xl bg-brass px-4 py-2.5 font-bold text-obsidian hover:bg-amber-300 disabled:cursor-wait disabled:opacity-60">Gửi</button>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    (() => {
+      const fab = document.getElementById('chatFab');
+      const panel = document.getElementById('chatPanel');
+      const close = document.getElementById('chatClose');
+      const form = document.getElementById('chatForm');
+      const input = document.getElementById('chatInput');
+      const send = document.getElementById('chatSend');
+      const messagesEl = document.getElementById('chatMessages');
+      const history = [];
+      let busy = false;
+
+      function setOpen(open) {
+        panel.classList.toggle('hidden', !open);
+        fab.setAttribute('aria-expanded', String(open));
+        if (open) input.focus();
+      }
+      fab.addEventListener('click', () => setOpen(panel.classList.contains('hidden')));
+      close.addEventListener('click', () => setOpen(false));
+
+      function addMessage(role, text) {
+        const bubble = document.createElement('p');
+        bubble.className = role === 'user'
+          ? 'ml-auto max-w-[88%] rounded-2xl rounded-tr-sm bg-brass px-4 py-3 leading-relaxed text-obsidian whitespace-pre-wrap break-words'
+          : 'max-w-[88%] rounded-2xl rounded-tl-sm border border-slate-700 bg-steel px-4 py-3 leading-relaxed text-slate-100 whitespace-pre-wrap break-words';
+        bubble.textContent = text;
+        messagesEl.appendChild(bubble);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+        return bubble;
+      }
+
+      async function ask(text) {
+        if (busy || !text.trim()) return;
+        busy = true;
+        send.disabled = true;
+        addMessage('user', text);
+        history.push({ role: 'user', content: text });
+        const waiting = addMessage('assistant', 'Đang tìm câu trả lời…');
+        try {
+          const response = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ messages: history })
+          });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.error || 'Máy chủ AI chưa trả lời được.');
+          if (typeof data.reply !== 'string' || !data.reply) throw new Error('Máy chủ chưa trả về nội dung.');
+          waiting.textContent = data.reply;
+          history.push({ role: 'assistant', content: data.reply });
+        } catch (error) {
+          waiting.textContent = `${error.message || 'Không kết nối được với chatbot.'} Bạn kiểm tra máy chủ và thử lại nhé.`;
+          history.pop();
+        } finally {
+          busy = false;
+          send.disabled = false;
+          input.focus();
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+      }
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const text = input.value.trim();
+        if (!text || busy) return;
+        input.value = '';
+        ask(text);
+      });
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && !event.shiftKey) {
+          event.preventDefault();
+          form.requestSubmit();
+        }
+      });
+      document.querySelectorAll('.chatPrompt').forEach((button) => {
+        button.addEventListener('click', () => ask(button.dataset.prompt || ''));
+      });
+    })();
+  </script>
+</body>
+</html>
